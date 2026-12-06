@@ -508,3 +508,26 @@
 @media (min-width:640px) and (max-width:959px) { #s-lucky .el[data-e="1714038681019"] { top: 290px; left: calc(50% - 320px + 544px); width: 58px; } }
 @media (min-width:414px) and (max-width:639px) { #s-lucky .el[data-e="1714038681019"] { top: 574px; left: calc(50% - 207px + 339px); width: 58px; } }
 @media (max-width:413px) { #s-lucky .el[data-e="1714038681019"] { top: 496px; left: calc(50% - 160px + 246px); width: 58px; } }
+
+/* PictureThis tech stack: the left 2x2 cluster shows React Native, TypeScript, AWS and Expo (TL, TR, BL, BR).
+   Desktop keeps the cluster's spots; tablet and phones get bigger icons, and 320 gets the left values it was missing. */
+#s-lucky .el[data-e="1714038916551"], #s-lucky .el[data-e="1714038916567"],
+#s-lucky .el[data-e="1714038916577"], #s-lucky .el[data-e="1714038916586"] { pointer-events: none; }
+@media (min-width:640px) and (max-width:959px) {
+  #s-lucky .el[data-e="1714038916567"] { left: calc(50% - 320px + 21px); top: 210px; width: 36px; }
+  #s-lucky .el[data-e="1714038916551"] { left: calc(50% - 320px + 65px); top: 210px; width: 36px; }
+  #s-lucky .el[data-e="1714038916586"] { left: calc(50% - 320px + 21px); top: 254px; width: 36px; }
+  #s-lucky .el[data-e="1714038916577"] { left: calc(50% - 320px + 65px); top: 254px; width: 36px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-lucky .el[data-e="1714038916567"] { left: calc(50% - 207px + 14px); top: 226px; width: 34px; }
+  #s-lucky .el[data-e="1714038916551"] { left: calc(50% - 207px + 56px); top: 226px; width: 34px; }
+  #s-lucky .el[data-e="1714038916586"] { left: calc(50% - 207px + 14px); top: 268px; width: 34px; }
+  #s-lucky .el[data-e="1714038916577"] { left: calc(50% - 207px + 56px); top: 268px; width: 34px; }
+}
+@media (max-width:413px) {
+  #s-lucky .el[data-e="1714038916567"] { left: calc(50% - 160px + 12px); top: 212px; width: 30px; }
+  #s-lucky .el[data-e="1714038916551"] { left: calc(50% - 160px + 50px); top: 212px; width: 30px; }
+  #s-lucky .el[data-e="1714038916586"] { left: calc(50% - 160px + 12px); top: 250px; width: 30px; }
+  #s-lucky .el[data-e="1714038916577"] { left: calc(50% - 160px + 50px); top: 250px; width: 30px; }
+}

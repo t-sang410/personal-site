@@ -32,12 +32,8 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `window1-one-book` | removed (replaced by the "View on GitHub" button) |
 | `window1-hog` | 131 |
 | `lucky-camera` | done (pixel-art camera facing left, tools/draw_lucky_camera.py; replaced the top-right 2x2 cluster lucky-image-5..8 and its two marks) |
-| `lucky-image-1` | 51 |
-| `lucky-image-2` | 51 |
-| `lucky-image-3` | 51 |
-| `lucky-image-4` | 51 |
-| `lucky-image-9` | 11 |
-| `lucky-image-10` | 11 |
+| `lucky-stack-react`, `-typescript`, `-expo` | done (Simple Icons, CC0, tinted in brand colours; replaced the left cluster lucky-image-1..4 and its two marks) |
+| `lucky-stack-aws` | done (AWS logo from Devicon 2.17.0, MIT; credit kept in the file) |
 | `lucky-photo-cover` | done (replaced by the demo video, public/media/picturethis-demo.mp4) |
 | `lucky-photo-c` | removed (it sat on top of the cover spot, which is now the video) |
 | `carpet-spray` | 86 |
