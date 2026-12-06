@@ -20,7 +20,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `loader-mac-face` | 200 |
 | `menubar-logo` | 19 |
 | `menubar-menu-icon` | 20 |
-| `story-bucket` | 360 |
+| `story-bucket` | done (photo) |
 | `story-photo-cover` | 113 |
 | `story-photo-b` | 113 |
 | `story-photo-d` | 113 |
