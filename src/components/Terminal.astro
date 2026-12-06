@@ -1,0 +1,180 @@
+---
+// A small retro terminal window. It types each command, prints its output,
+// then leaves a blinking cursor. Edit the lines below to change what it says.
+interface Line { cmd: string; out?: string[] }
+interface Props { title?: string; lines?: Line[] }
+const {
+  title = 'Terminal',
+  lines = [
+    { cmd: 'whoami', out: ['adam tsang'] },
+    { cmd: 'cat quote.txt', out: ['"Ex aliqua, ipsum’a est est dolor veniam, magna’a a minim."'] },
+  ],
+} = Astro.props;
+const prompt = '~ $';
+const plain = lines.map((l) => [`${prompt} ${l.cmd}`, ...(l.out ?? [])].join('\n')).join('\n') + `\n${prompt}`;
+---
+<div class="term" data-term data-lines={JSON.stringify(lines)} data-prompt={prompt}>
+  <div class="term-bar" aria-hidden="true">
+    <span class="term-close"></span>
+    <span class="term-title">{title}</span>
+  </div>
+  <div class="term-screen">
+    <span class="sr-only">{plain}</span>
+    <div class="term-text" aria-hidden="true">
+      {lines.map((l) => (
+        <>
+          <span class="term-line"><span class="term-prompt">{prompt}</span> {l.cmd}</span>
+          {(l.out ?? []).map((o) => <span class="term-line term-out">{o}</span>)}
+        </>
+      ))}
+      <span class="term-line"><span class="term-prompt">{prompt}</span> <span class="term-cursor"></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Global, because the script adds lines after the page loads; every class here starts with "term". -->
+<style is:global>
+  /* Sized by the slot it sits in; everything inside scales with its width. */
+  .term {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.6435;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    border: 1px solid #000;
+    background: #0e0e0e;
+    overflow: hidden;
+  }
+  /* Title bar: same striped look as the site's other windows */
+  .term-bar {
+    position: relative;
+    flex: none;
+    height: 6.4cqw;
+    background: #fff;
+    border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .term-bar::before {
+    content: '';
+    position: absolute;
+    inset: 22% 1.5cqw;
+    background: repeating-linear-gradient(#000 0 1px, transparent 1px 2px);
+  }
+  .term-close {
+    position: absolute;
+    left: 4cqw;
+    top: 50%;
+    width: 3cqw;
+    height: 3cqw;
+    transform: translateY(-50%);
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: 0 0 0 1.2cqw #fff;
+    z-index: 1;
+  }
+  .term-title {
+    position: relative;
+    z-index: 1;
+    padding: 0 2cqw;
+    background: #fff;
+    font: 400 max(3.9cqw, 10px)/1 var(--mono);
+    -webkit-text-stroke: 0.03em currentColor;
+    color: #000;
+  }
+  .term-screen {
+    flex: 1;
+    min-height: 0;
+    padding: 3.2cqw 4cqw;
+  }
+  .term-text {
+    font: 500 max(3.75cqw, 10.5px)/1.45 var(--mono);
+    letter-spacing: -0.02em;
+    color: #fafafa;
+  }
+  .term-line { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .term-prompt { color: #ffc239; }
+  .term-out { color: #82c3ff; }
+  .term-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: #fafafa;
+    animation: term-blink 1s steps(1) infinite;
+  }
+  @keyframes term-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .term-cursor { animation: none; }
+  }
+</style>
+
+<script>
+  type Line = { cmd: string; out?: string[] };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  function el(tag: string, cls: string, text = '') {
+    const n = document.createElement(tag);
+    n.className = cls;
+    n.textContent = text;
+    return n;
+  }
+  function promptLine(prompt: string) {
+    const line = el('span', 'term-line');
+    line.append(el('span', 'term-prompt', prompt), ' ');
+    return line;
+  }
+
+  async function run(term: HTMLElement) {
+    const text = term.querySelector<HTMLElement>('.term-text')!;
+    const lines: Line[] = JSON.parse(term.dataset.lines || '[]');
+    const prompt = term.dataset.prompt || '$';
+    const cursor = el('span', 'term-cursor');
+    text.replaceChildren();
+    for (const l of lines) {
+      const line = promptLine(prompt);
+      const typed = document.createTextNode('');
+      line.append(typed, cursor);
+      text.append(line);
+      await wait(500);
+      for (const ch of l.cmd) {
+        typed.data += ch;
+        await wait(55 + Math.random() * 60);
+      }
+      await wait(350);
+      for (const o of l.out ?? []) text.append(el('span', 'term-line term-out', o));
+      await wait(250);
+    }
+    const last = promptLine(prompt);
+    last.append(cursor);
+    text.append(last);
+  }
+
+  // Start once the loading screen has gone and the window is on screen.
+  function loaderGone() {
+    const loader = document.getElementById('s-loader');
+    if (!loader || loader.classList.contains('done')) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      new MutationObserver((_, obs) => {
+        if (loader.classList.contains('done')) { obs.disconnect(); resolve(); }
+      }).observe(loader, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+
+  if (!reduced) {
+    document.querySelectorAll<HTMLElement>('[data-term]').forEach((term) => {
+      term.querySelector('.term-text')?.replaceChildren(); // blank until it starts typing
+      const io = new IntersectionObserver(async (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        await loaderGone();
+        run(term);
+      });
+      io.observe(term);
+    });
+  }
+</script>

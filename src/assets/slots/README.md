@@ -9,7 +9,6 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `loader-mac-face` | 200 |
 | `menubar-logo` | 19 |
 | `menubar-menu-icon` | 20 |
-| `hero-paint-window` | 345 |
 | `hero-bomb` | 83 |
 | `hero-clarus` | 64 |
 | `hero-command` | 70 |
