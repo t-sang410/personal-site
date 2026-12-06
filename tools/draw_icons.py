@@ -155,47 +155,75 @@ def soccer():
     return p
 
 def rubiks():
+    """Scrambled cube: three faces of 3x3 stickers in mixed shades, black gaps between them."""
     p = Pic()
-    top, right, mid, left, bl, bm, br = (16, 2), (29, 9), (16, 16), (3, 9), (3, 23), (16, 30), (29, 23)
-    p.stamp(poly([(16, 1.5), (29.5, 8.5), (29.5, 23.5), (16, 30.5), (2.5, 23.5), (2.5, 8.5)]))
-
-    def lerp(a, b, t):
-        return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-
-    def seg(a, b):
-        p.paint(line(round(a[0]), round(a[1]), round(b[0]), round(b[1])))
-    # right face lightly dotted for depth (only where lines are not)
-    rf = poly([(16.5, 16.5), (28.5, 10), (28.5, 22.5), (16.5, 29)])
-    p.paint({(x, y) for (x, y) in rf if x % 2 == 0 and y % 3 == 0})
-    seg(mid, left); seg(mid, right); seg(mid, bm)
-    for t in (1 / 3, 2 / 3):
-        seg(lerp(left, mid, t), lerp(top, right, t))
-        seg(lerp(top, left, t), lerp(right, mid, t))
-        seg(lerp(left, bl, t), lerp(mid, bm, t))
-        seg(lerp(left, mid, t), lerp(bl, bm, t))
-        seg(lerp(mid, bm, t), lerp(right, br, t))
-        seg(lerp(mid, right, t), lerp(bm, br, t))
+    top, right, mid, left, bl, bm, br = (16, 0.5), (30.5, 8), (16, 15.5), (1.5, 8), (1.5, 24), (16, 31.5), (30.5, 24)
+    faces = [  # origin, u-axis end, v-axis end, sticker shades row by row (w white, d half-shaded)
+        (left, top, mid, "www" "wdw" "www"),
+        (left, mid, bl, "wwd" "www" "dww"),
+        (mid, right, bm, "ddw" "ddd" "wdd"),
+    ]
+    g = 0.17  # gap between stickers, in sticker widths
+    for y in range(N):
+        for x in range(N):
+            px, py = x + 0.5, y + 0.5
+            for (o, ua, va, shades) in faces:
+                ax, ay = ua[0] - o[0], ua[1] - o[1]
+                bx, by = va[0] - o[0], va[1] - o[1]
+                det = ax * by - ay * bx
+                u = ((px - o[0]) * by - (py - o[1]) * bx) / det
+                v = (ax * (py - o[1]) - ay * (px - o[0])) / det
+                if not (0 <= u <= 1 and 0 <= v <= 1):
+                    continue
+                i, j = min(2, int(u * 3)), min(2, int(v * 3))
+                fu, fv = u * 3 - i, v * 3 - j
+                if fu < g or fu > 1 - g or fv < g or fv > 1 - g:
+                    p.set(x, y, K)
+                    break
+                sh = shades[j * 3 + i]
+                if sh == 'w' or (sh == 'd' and (x + y) % 2 == 0) or (sh == 'k' and x % 2 == 0 and y % 2 == 0):
+                    p.set(x, y, Wt)
+                else:
+                    p.set(x, y, K)
+                break
     return p
 
 def hongkong():
+    """The bauhinia from the Hong Kong flag: five petals swirled around the centre, each with a star and a line."""
     p = Pic()
-    ground = 23
-    # back row, then the two famous towers in front
-    for (x0, y0, x1) in ((1, 14, 6), (20, 11, 25), (25, 16, 30)):
-        p.stamp(rect(x0, y0, x1, ground))
-        for xx in range(x0 + 2, x1 - 1, 2):              # window columns
-            p.paint(line(xx, y0 + 2, xx, ground - 2))
-    p.stamp(rect(14, 5, 19, ground) | rect(15, 2, 18, 4) | {(16, 1), (17, 1), (16, 0), (17, 0)})   # tall stepped tower
-    for xx in (16, 17):
-        p.paint(line(xx, 7, xx, ground - 2))
-    boc = poly([(6.5, ground + 0.5), (6.5, 10), (12.5, 4), (12.5, ground + 0.5)])
-    p.stamp(boc)
-    for (a, b) in (((7, 21), (12, 16)), ((7, 16), (12, 21)), ((7, 15), (12, 10)), ((7, 10), (12, 15))):
-        p.paint(line(*a, *b))                             # triangle bracing
-    p.paint(line(0, ground + 1, 31, ground + 1))         # waterfront
-    for (yy, off) in ((27, 1), (30, 3)):                  # harbour waves
-        for xx in range(off, 31, 6):
-            p.paint({(xx, yy), (xx + 1, yy - 1), (xx + 2, yy - 1), (xx + 3, yy)})
+    cx, cy, R = 15.5, 15.5, 15
+    swirl = math.radians(70)
+
+    def petal_of(x, y):
+        r = math.hypot(x - cx, y - cy)
+        if r < 1.6 or r > R:
+            return None
+        th = math.atan2(y - cy, x - cx) - swirl * (r / R)        # undo the swirl
+        t = r / R
+        half = math.radians(34) * (math.sin(math.pi * min(1, t * 1.05)) ** 0.6) + math.radians(4)
+        for k in range(5):
+            phi = math.radians(-90 + k * 72)
+            d = (th - phi + math.pi) % (2 * math.pi) - math.pi
+            if abs(d) < half:
+                return k
+        return None
+    masks = [set() for _ in range(5)]
+    for y in range(N):
+        for x in range(N):
+            k = petal_of(x + 0.5, y + 0.5)
+            if k is not None:
+                masks[k].add((x, y))
+    for m in masks:
+        p.stamp(m)
+    for k in range(5):  # star and stamen line on each petal, following the swirl
+        phi = math.radians(-90 + k * 72)
+        def pt(t, off):
+            a = phi + swirl * t + math.radians(off)
+            return round(cx + t * R * math.cos(a) - 0.5), round(cy + t * R * math.sin(a) - 0.5)
+        sx, sy = pt(0.62, -12)
+        p.paint({(sx, sy), (sx + 1, sy), (sx - 1, sy), (sx, sy + 1), (sx, sy - 1)})
+        (x0, y0), (x1, y1) = pt(0.47, -12), pt(0.2, -6)
+        p.paint(line(x0, y0, x1, y1))
     return p
 
 def netflix():
@@ -221,44 +249,61 @@ def netflix():
 
 
 def vitasoy():
+    """Lemon tea carton seen from the front-left, like the real box."""
     p = Pic()
-    front = rect(3, 7, 17, 30)
-    side = poly([(17.5, 7.5), (22.5, 5), (22.5, 28), (17.5, 30.5)])
-    topf = poly([(3, 7.5), (8, 5), (22.5, 5), (17.5, 7.5)])
+    front = rect(2, 6, 22, 31)
+    side = poly([(22.5, 6.5), (29.5, 3), (29.5, 28), (22.5, 31.5)])
+    topf = poly([(2, 6.5), (9, 3), (29.5, 3), (22.5, 6.5)])
     p.stamp(front | side | topf)
-    p.paint(line(17, 7, 17, 30))
-    p.paint(line(3, 7, 17, 7))
-    p.paint({(x, y) for (x, y) in side if (x + y) % 2 == 0 and x > 17 and 7 < y < 29})   # shaded side
-    p.stamp(rect(12, 0, 14, 6) | rect(14, 0, 19, 2))      # bent straw poking out of the top
-    p.paint(rect(5, 10, 15, 11))                          # label text
-    p.paint(line(5, 13, 12, 13))
-    p.paint(line(5, 16, 15, 16))
-    # a whole lemon sitting in front of the carton
-    lemon = ellipse(23, 24.5, 6.6, 4.6) | {(15, 23), (15, 24), (16, 22), (31, 25), (31, 26), (30, 27)}
-    p.stamp(lemon)
-    p.paint({(19, 23), (21, 22), (24, 27), (26, 25), (22, 26), (27, 22)})   # peel dots
-    p.stamp(poly([(22, 20.5), (25.5, 16.5), (28.5, 17), (25, 20.5)]))     # leaf
-    p.paint(line(23, 20, 26, 17))                                          # leaf vein
+    p.paint(line(22, 6, 22, 31))
+    p.paint(line(2, 6, 22, 6))
+    p.paint(line(6, 5, 24, 5) & topf)                                    # top fold seam
+    p.paint({(x, y) for (x, y) in side if (x + y) % 2 == 0 and 22 < x < 29 and 6 < y < 30})   # shaded side
+    p.stamp(disc(6.5, 10.5, 3.2))                                        # round logo spot
+    p.paint({(5, 10), (6, 9), (7, 10), (8, 11)})
+    p.paint(line(11, 9, 19, 9) | line(11, 11, 16, 11))                   # small print
+    vk, _ = art([                                                        # big blocky VLT
+        "##  ## ##   ######",
+        "##  ## ##   ######",
+        "##  ## ##     ##  ",
+        " #### ##     ##  ",
+        "  ##   ####   ##  ",
+    ], 3, 15)
+    p.paint(vk)
+    p.paint(line(4, 21, 10, 21))                                         # LEMON TEA DRINK
+    p.paint({(x, y) for x in range(3, 22) for y in range(27, 31) if (x + y) % 2 == 0})   # dark band
+    # lemon slice: black outline, white rind, shaded segments split by white spokes
+    scx, scy, sr = 16.5, 25.5, 5.8
+    for y in range(N):
+        for x in range(N):
+            dx, dy = x + 0.5 - scx, y + 0.5 - scy
+            r = math.hypot(dx, dy)
+            if r > sr:
+                continue
+            if r > sr - 1.1:
+                c = K
+            elif r > sr - 2.1 or r < 0.8:
+                c = Wt
+            else:
+                a = (math.degrees(math.atan2(dy, dx)) + 360) % 60
+                near_spoke = min(a, 60 - a) * math.pi / 180 * r < 0.6
+                c = Wt if near_spoke or (x + y) % 2 == 0 else K
+            p.set(x, y, c)
     return p
 
 def cat():
+    """A cat's face: ears, big eyes, nose, mouth and whiskers."""
     p = Pic()
-    head = disc(15.5, 11, 7.5) | poly([(8, 9), (8.5, 1.5), (14, 5)]) | poly([(23, 9), (22.5, 1.5), (17, 5)])
-    body = ellipse(15.5, 23, 9.5, 7.5) | rect(7, 24, 24, 29)
-    tail = set()
-    for i in range(30):                                   # tail curling up the right side
-        t = i / 29
-        x = (1 - t) ** 2 * 23 + 2 * (1 - t) * t * 31 + t * t * 28
-        y = (1 - t) ** 2 * 28 + 2 * (1 - t) * t * 27 + t * t * 17
-        tail |= disc(x, y, 1.3)
-    p.stamp(head | body | tail)
-    p.paint(line(9, 18, 22, 18) & (body - head))
-    p.paint({(10, 5), (10, 6), (11, 6), (21, 5), (21, 6), (20, 6)})
-    p.paint(rect(11, 10, 12, 12) | rect(19, 10, 20, 12))
-    p.paint({(15, 13), (16, 13), (15, 14), (16, 14)})
-    p.paint({(14, 15), (17, 15)})
-    p.paint(line(4, 12, 9, 13) | line(4, 15, 9, 14) | line(22, 13, 27, 12) | line(22, 14, 27, 15))
-    p.paint(line(12, 26, 12, 29) | line(19, 26, 19, 29))
+    face = ellipse(15.5, 18, 12, 10.5) | poly([(4.5, 14), (5, 2.5), (13, 8.5)]) | poly([(26.5, 14), (26, 2.5), (18, 8.5)])
+    p.stamp(face)
+    p.paint(poly([(7, 11), (7.3, 6), (10.5, 9)]))           # inner ears
+    p.paint(poly([(24, 11), (23.7, 6), (20.5, 9)]))
+    for ex in (10.5, 20.5):                                 # big eyes with a glint
+        p.paint(ellipse(ex, 16.5, 2.3, 3))
+        p.set(int(ex - 1), 15, Wt)
+    p.paint({(14, 20), (15, 20), (16, 20), (17, 20), (15, 21), (16, 21)})   # nose
+    p.paint({(15, 22), (16, 22), (14, 23), (13, 23), (17, 23), (18, 23)})   # mouth
+    p.paint(line(0, 18, 7, 19) | line(0, 22, 7, 21) | line(24, 19, 31, 18) | line(24, 21, 31, 22))  # whiskers
     return p
 
 def camera():
