@@ -122,6 +122,11 @@ a { color: inherit; }
 /* Yellow marker highlight that follows the text across line breaks */
 .hl { background: #ffd985; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
+/* Small header inside an About Me paragraph ("Experience"), matching the section's bold capitals lines */
+.story-label { display: block; margin: 0.6em 0 0.25em; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.5px; text-transform: uppercase; }
+@media (max-width: 959px) { .story-label { font-size: 15px; } }
+@media (max-width: 639px) { .story-label { font-size: 14px; line-height: 1.25; } }
+
 /* Labels under the home page desktop icons, in the small pixel type */
 .icon-label {
   /* centred on the icon even when the label is wider than it */

@@ -94,83 +94,137 @@
 @media screen and (min-width: 414px) and (max-width: 639px) { #s-hero .el[data-e="music"] { left: calc(50% - 207px + 348px); top: 447px; width: 54px; } }
 @media screen and (max-width: 413px) { #s-hero .el[data-e="music"] { left: calc(50% - 160px + 200px); top: 577px; width: 54px; } }
 
-/* About Me photo (story-bucket): a portrait photo, so unlike the old cut-out bucket it must not hang off the
-   screen or sit behind text. Desktop: right column, below the big headline. 960: a smaller right column.
-   640 and phones: its own space below the text (section made taller). It scrolls in tilted 10deg to the
-   right and ends straight; positions leave room for the tilt. The yellow pixel squares move with it and sit
-   beside its lower corner. */
+/* About Me headline: "From Hong Kong / to Vancouver". Each word is its own element, sized to its text and
+   placed per layout: centred lines on wider screens, left-aligned on phones (Kong moves up to line 1 there). */
+#s-story .el[data-e="1712931603332"], #s-story .el[data-e="1712931623224"], #s-story .el[data-e="1715001211523"], #s-story .el[data-e="1712931629666"], #s-story .el[data-e="1715001231125"] { width: max-content; }
 @media screen and (min-width: 1200px) {
-  #s-story .ab, #s-story .ab-fill { height: 723px; }
-  #s-story .el[data-e="1712934023546"] { left: calc(50% - 600px + 830px); top: 210px; width: 320px; }
-  #s-story .el[data-e="1712934535959"] { left: calc(50% - 600px + 652px); top: 677px; }
-  #s-story .el[data-e="1712934556471"] { left: calc(50% - 600px + 718px); top: 677px; }
-  #s-story .el[data-e="1712934479858"] { left: calc(50% - 600px + 762px); top: 611px; }
-  #s-story .el[data-e="1712934564354"] { left: calc(50% - 600px + 630px); top: 677px; }
-  #s-story .el[data-e="1712934364654"] { left: calc(50% - 600px + 740px); top: 655px; }
-  #s-story .el[data-e="1712939606831"] { left: calc(50% - 600px + 740px); top: 677px; }
-  #s-story .el[data-e="1712934349216"] { left: calc(50% - 600px + 762px); top: 633px; }
-  #s-story .el[data-e="1712939613086"] { left: calc(50% - 600px + 762px); top: 677px; }
-  #s-story .el[data-e="1712934299099"] { left: calc(50% - 600px + 740px); top: 589px; }
-  #s-story .el[data-e="1712939619000"] { left: calc(50% - 600px + 784px); top: 677px; }
-  #s-story .el[data-e="1712934291205"] { left: calc(50% - 600px + 696px); top: 677px; }
+  #s-story .el[data-e="1712931603332"] { left: calc(50% - 600px + 246px); top: 70px; }
+  #s-story .el[data-e="1712931623224"] { left: calc(50% - 600px + 451px); top: 70px; }
+  #s-story .el[data-e="1715001211523"] { left: calc(50% - 600px + 656px); top: 70px; }
+  #s-story .el[data-e="1712931629666"] { left: calc(50% - 600px + 287px); top: 140px; }
+  #s-story .el[data-e="1715001231125"] { left: calc(50% - 600px + 410px); top: 140px; }
 }
 @media screen and (min-width: 960px) and (max-width: 1199px) {
-  #s-story .ab, #s-story .ab-fill { height: 653px; }
-  #s-story .el[data-e="1712934023546"] { left: calc(50% - 480px + 747px); top: 318px; width: 180px; }
-  #s-story .el[data-e="1712934535959"] { left: calc(50% - 480px + 584px); top: 609px; }
-  #s-story .el[data-e="1712934556471"] { left: calc(50% - 480px + 650px); top: 609px; }
-  #s-story .el[data-e="1712934479858"] { left: calc(50% - 480px + 694px); top: 543px; }
-  #s-story .el[data-e="1712934564354"] { left: calc(50% - 480px + 562px); top: 609px; }
-  #s-story .el[data-e="1712934364654"] { left: calc(50% - 480px + 672px); top: 587px; }
-  #s-story .el[data-e="1712939606831"] { left: calc(50% - 480px + 672px); top: 609px; }
-  #s-story .el[data-e="1712934349216"] { left: calc(50% - 480px + 694px); top: 565px; }
-  #s-story .el[data-e="1712939613086"] { left: calc(50% - 480px + 694px); top: 609px; }
-  #s-story .el[data-e="1712934299099"] { left: calc(50% - 480px + 672px); top: 521px; }
-  #s-story .el[data-e="1712939619000"] { left: calc(50% - 480px + 716px); top: 609px; }
-  #s-story .el[data-e="1712934291205"] { left: calc(50% - 480px + 628px); top: 609px; }
+  #s-story .el[data-e="1712931603332"] { left: calc(50% - 480px + 177px); top: 70px; }
+  #s-story .el[data-e="1712931623224"] { left: calc(50% - 480px + 382px); top: 70px; }
+  #s-story .el[data-e="1715001211523"] { left: calc(50% - 480px + 587px); top: 70px; }
+  #s-story .el[data-e="1712931629666"] { left: calc(50% - 480px + 218px); top: 140px; }
+  #s-story .el[data-e="1715001231125"] { left: calc(50% - 480px + 341px); top: 140px; }
 }
 @media screen and (min-width: 640px) and (max-width: 959px) {
-  #s-story .ab, #s-story .ab-fill { height: 900px; }
-  #s-story .el[data-e="1712934023546"] { left: calc(50% - 320px + 276px); top: 500px; width: 250px; }
-  #s-story .el[data-e="1712934535959"] { left: calc(50% - 320px + 151px); top: 862px; }
-  #s-story .el[data-e="1712934556471"] { left: calc(50% - 320px + 198px); top: 862px; }
-  #s-story .el[data-e="1712934479858"] { left: calc(50% - 320px + 228px); top: 816px; }
-  #s-story .el[data-e="1712934564354"] { left: calc(50% - 320px + 136px); top: 862px; }
-  #s-story .el[data-e="1712934364654"] { left: calc(50% - 320px + 213px); top: 847px; }
-  #s-story .el[data-e="1712939606831"] { left: calc(50% - 320px + 213px); top: 862px; }
-  #s-story .el[data-e="1712934349216"] { left: calc(50% - 320px + 228px); top: 831px; }
-  #s-story .el[data-e="1712939613086"] { left: calc(50% - 320px + 228px); top: 862px; }
-  #s-story .el[data-e="1712934299099"] { left: calc(50% - 320px + 213px); top: 800px; }
-  #s-story .el[data-e="1712939619000"] { left: calc(50% - 320px + 242px); top: 862px; }
-  #s-story .el[data-e="1712934291205"] { left: calc(50% - 320px + 183px); top: 862px; }
+  #s-story .el[data-e="1712931603332"] { left: calc(50% - 320px + 20px); top: 60px; }
+  #s-story .el[data-e="1712931623224"] { left: calc(50% - 320px + 201px); top: 60px; }
+  #s-story .el[data-e="1715001211523"] { left: calc(50% - 320px + 382px); top: 60px; }
+  #s-story .el[data-e="1712931629666"] { left: calc(50% - 320px + 56px); top: 122px; }
+  #s-story .el[data-e="1715001231125"] { left: calc(50% - 320px + 165px); top: 122px; }
 }
 @media screen and (min-width: 414px) and (max-width: 639px) {
-  #s-story .ab, #s-story .ab-fill { height: 840px; }
-  #s-story .el[data-e="1712934023546"] { left: calc(50% - 207px + 140px); top: 490px; width: 220px; }
-  #s-story .el[data-e="1712934535959"] { left: calc(50% - 207px + 31px); top: 807px; }
-  #s-story .el[data-e="1712934556471"] { left: calc(50% - 207px + 71px); top: 807px; }
-  #s-story .el[data-e="1712934479858"] { left: calc(50% - 207px + 98px); top: 767px; }
-  #s-story .el[data-e="1712934564354"] { left: calc(50% - 207px + 18px); top: 807px; }
-  #s-story .el[data-e="1712934364654"] { left: calc(50% - 207px + 84px); top: 794px; }
-  #s-story .el[data-e="1712939606831"] { left: calc(50% - 207px + 84px); top: 807px; }
-  #s-story .el[data-e="1712934349216"] { left: calc(50% - 207px + 98px); top: 780px; }
-  #s-story .el[data-e="1712939613086"] { left: calc(50% - 207px + 97px); top: 807px; }
-  #s-story .el[data-e="1712934299099"] { left: calc(50% - 207px + 84px); top: 754px; }
-  #s-story .el[data-e="1712939619000"] { left: calc(50% - 207px + 109px); top: 807px; }
-  #s-story .el[data-e="1712934291205"] { left: calc(50% - 207px + 58px); top: 807px; }
+  #s-story .el[data-e="1712931603332"] { left: calc(50% - 207px + 14px); top: 50px; }
+  #s-story .el[data-e="1712931623224"] { left: calc(50% - 207px + 147px); top: 50px; }
+  #s-story .el[data-e="1715001211523"] { left: calc(50% - 207px + 280px); top: 50px; }
+  #s-story .el[data-e="1712931629666"] { left: calc(50% - 207px + 14px); top: 96px; }
+  #s-story .el[data-e="1715001231125"] { left: calc(50% - 207px + 94px); top: 96px; }
 }
 @media screen and (max-width: 413px) {
-  #s-story .ab, #s-story .ab-fill { height: 870px; }
-  #s-story .el[data-e="1712934023546"] { left: calc(50% - 160px + 65px); top: 505px; width: 190px; }
-  #s-story .el[data-e="1712934535959"] { left: calc(50% - 160px + 213px); top: 841px; }
-  #s-story .el[data-e="1712934556471"] { left: calc(50% - 160px + 258px); top: 841px; }
-  #s-story .el[data-e="1712934479858"] { left: calc(50% - 160px + 284px); top: 803px; }
-  #s-story .el[data-e="1712934564354"] { left: calc(50% - 160px + 200px); top: 841px; }
-  #s-story .el[data-e="1712934364654"] { left: calc(50% - 160px + 271px); top: 828px; }
-  #s-story .el[data-e="1712939606831"] { left: calc(50% - 160px + 271px); top: 841px; }
-  #s-story .el[data-e="1712934349216"] { left: calc(50% - 160px + 284px); top: 815px; }
-  #s-story .el[data-e="1712939613086"] { left: calc(50% - 160px + 284px); top: 841px; }
-  #s-story .el[data-e="1712934299099"] { left: calc(50% - 160px + 271px); top: 790px; }
-  #s-story .el[data-e="1712939619000"] { left: calc(50% - 160px + 297px); top: 841px; }
-  #s-story .el[data-e="1712934291205"] { left: calc(50% - 160px + 245px); top: 841px; }
+  #s-story .el[data-e="1712931603332"] { left: calc(50% - 160px + 9px); top: 50px; }
+  #s-story .el[data-e="1712931623224"] { left: calc(50% - 160px + 112px); top: 50px; }
+  #s-story .el[data-e="1715001211523"] { left: calc(50% - 160px + 215px); top: 50px; }
+  #s-story .el[data-e="1712931629666"] { left: calc(50% - 160px + 9px); top: 86px; }
+  #s-story .el[data-e="1715001231125"] { left: calc(50% - 160px + 71px); top: 86px; }
+}
+
+/* About Me layout: photo, the text blocks under the first paragraph, and the yellow pixel squares.
+   The photo is a portrait, so unlike the old cut-out bucket it never hangs off the screen or sits behind text.
+   Desktop and 960: right column, beside the text. 640 and phones: its own space below the text.
+   It scrolls in tilted 10deg to the right and ends straight; positions leave room for the tilt.
+   The squares sit beside its lower corner. */
+@media screen and (min-width: 1200px) {
+  #s-story .ab, #s-story .ab-fill { height: 767px; }
+  #s-story .el[data-e="1712934023546"] { left: calc(50% - 600px + 830px); top: 254px; width: 320px; }
+  #s-story .el[data-e="1712933442988"] { top: 360px; }
+  #s-story .el[data-e="1712933534855"] { top: 500px; }
+  #s-story .el[data-e="1712933555024"] { top: 552px; }
+  #s-story .el[data-e="1712934535959"] { left: calc(50% - 600px + 652px); top: 709px; }
+  #s-story .el[data-e="1712934556471"] { left: calc(50% - 600px + 718px); top: 709px; }
+  #s-story .el[data-e="1712934479858"] { left: calc(50% - 600px + 762px); top: 643px; }
+  #s-story .el[data-e="1712934564354"] { left: calc(50% - 600px + 630px); top: 709px; }
+  #s-story .el[data-e="1712934364654"] { left: calc(50% - 600px + 740px); top: 687px; }
+  #s-story .el[data-e="1712939606831"] { left: calc(50% - 600px + 740px); top: 709px; }
+  #s-story .el[data-e="1712934349216"] { left: calc(50% - 600px + 762px); top: 665px; }
+  #s-story .el[data-e="1712939613086"] { left: calc(50% - 600px + 762px); top: 709px; }
+  #s-story .el[data-e="1712934299099"] { left: calc(50% - 600px + 740px); top: 621px; }
+  #s-story .el[data-e="1712939619000"] { left: calc(50% - 600px + 784px); top: 709px; }
+  #s-story .el[data-e="1712934291205"] { left: calc(50% - 600px + 696px); top: 709px; }
+}
+@media screen and (min-width: 960px) and (max-width: 1199px) {
+  #s-story .ab, #s-story .ab-fill { height: 741px; }
+  #s-story .el[data-e="1712934023546"] { left: calc(50% - 480px + 741px); top: 390px; width: 185px; }
+  #s-story .el[data-e="1712933442988"] { top: 360px; }
+  #s-story .el[data-e="1712933534855"] { top: 500px; }
+  #s-story .el[data-e="1712933555024"] { top: 552px; }
+  #s-story .el[data-e="1712934535959"] { left: calc(50% - 480px + 580px); top: 697px; }
+  #s-story .el[data-e="1712934556471"] { left: calc(50% - 480px + 646px); top: 697px; }
+  #s-story .el[data-e="1712934479858"] { left: calc(50% - 480px + 690px); top: 631px; }
+  #s-story .el[data-e="1712934564354"] { left: calc(50% - 480px + 558px); top: 697px; }
+  #s-story .el[data-e="1712934364654"] { left: calc(50% - 480px + 668px); top: 675px; }
+  #s-story .el[data-e="1712939606831"] { left: calc(50% - 480px + 668px); top: 697px; }
+  #s-story .el[data-e="1712934349216"] { left: calc(50% - 480px + 690px); top: 653px; }
+  #s-story .el[data-e="1712939613086"] { left: calc(50% - 480px + 690px); top: 697px; }
+  #s-story .el[data-e="1712934299099"] { left: calc(50% - 480px + 668px); top: 609px; }
+  #s-story .el[data-e="1712939619000"] { left: calc(50% - 480px + 712px); top: 697px; }
+  #s-story .el[data-e="1712934291205"] { left: calc(50% - 480px + 624px); top: 697px; }
+}
+@media screen and (min-width: 640px) and (max-width: 959px) {
+  #s-story .ab, #s-story .ab-fill { height: 993px; }
+  #s-story .el[data-e="1712934023546"] { left: calc(50% - 320px + 276px); top: 593px; width: 250px; }
+  #s-story .el[data-e="1712933442988"] { top: 337px; }
+  #s-story .el[data-e="1712933534855"] { top: 479px; }
+  #s-story .el[data-e="1712933555024"] { top: 523px; }
+  #s-story .el[data-e="1712934535959"] { left: calc(50% - 320px + 151px); top: 955px; }
+  #s-story .el[data-e="1712934556471"] { left: calc(50% - 320px + 198px); top: 955px; }
+  #s-story .el[data-e="1712934479858"] { left: calc(50% - 320px + 228px); top: 909px; }
+  #s-story .el[data-e="1712934564354"] { left: calc(50% - 320px + 136px); top: 955px; }
+  #s-story .el[data-e="1712934364654"] { left: calc(50% - 320px + 213px); top: 940px; }
+  #s-story .el[data-e="1712939606831"] { left: calc(50% - 320px + 213px); top: 955px; }
+  #s-story .el[data-e="1712934349216"] { left: calc(50% - 320px + 228px); top: 924px; }
+  #s-story .el[data-e="1712939613086"] { left: calc(50% - 320px + 228px); top: 955px; }
+  #s-story .el[data-e="1712934299099"] { left: calc(50% - 320px + 213px); top: 893px; }
+  #s-story .el[data-e="1712939619000"] { left: calc(50% - 320px + 242px); top: 955px; }
+  #s-story .el[data-e="1712934291205"] { left: calc(50% - 320px + 183px); top: 955px; }
+}
+@media screen and (min-width: 414px) and (max-width: 639px) {
+  #s-story .ab, #s-story .ab-fill { height: 960px; }
+  #s-story .el[data-e="1712934023546"] { left: calc(50% - 207px + 140px); top: 610px; width: 220px; }
+  #s-story .el[data-e="1712933442988"] { top: 331px; }
+  #s-story .el[data-e="1712933534855"] { top: 500px; }
+  #s-story .el[data-e="1712933555024"] { top: 540px; }
+  #s-story .el[data-e="1712934535959"] { left: calc(50% - 207px + 31px); top: 927px; }
+  #s-story .el[data-e="1712934556471"] { left: calc(50% - 207px + 71px); top: 927px; }
+  #s-story .el[data-e="1712934479858"] { left: calc(50% - 207px + 98px); top: 887px; }
+  #s-story .el[data-e="1712934564354"] { left: calc(50% - 207px + 18px); top: 927px; }
+  #s-story .el[data-e="1712934364654"] { left: calc(50% - 207px + 84px); top: 914px; }
+  #s-story .el[data-e="1712939606831"] { left: calc(50% - 207px + 84px); top: 927px; }
+  #s-story .el[data-e="1712934349216"] { left: calc(50% - 207px + 98px); top: 900px; }
+  #s-story .el[data-e="1712939613086"] { left: calc(50% - 207px + 97px); top: 927px; }
+  #s-story .el[data-e="1712934299099"] { left: calc(50% - 207px + 84px); top: 874px; }
+  #s-story .el[data-e="1712939619000"] { left: calc(50% - 207px + 109px); top: 927px; }
+  #s-story .el[data-e="1712934291205"] { left: calc(50% - 207px + 58px); top: 927px; }
+}
+@media screen and (max-width: 413px) {
+  #s-story .ab, #s-story .ab-fill { height: 975px; }
+  #s-story .el[data-e="1712934023546"] { left: calc(50% - 160px + 65px); top: 610px; width: 190px; }
+  #s-story .el[data-e="1712933442988"] { top: 329px; }
+  #s-story .el[data-e="1712933534855"] { top: 483px; }
+  #s-story .el[data-e="1712933555024"] { top: 541px; }
+  #s-story .el[data-e="1712934535959"] { left: calc(50% - 160px + 213px); top: 946px; }
+  #s-story .el[data-e="1712934556471"] { left: calc(50% - 160px + 258px); top: 946px; }
+  #s-story .el[data-e="1712934479858"] { left: calc(50% - 160px + 284px); top: 908px; }
+  #s-story .el[data-e="1712934564354"] { left: calc(50% - 160px + 200px); top: 946px; }
+  #s-story .el[data-e="1712934364654"] { left: calc(50% - 160px + 271px); top: 933px; }
+  #s-story .el[data-e="1712939606831"] { left: calc(50% - 160px + 271px); top: 946px; }
+  #s-story .el[data-e="1712934349216"] { left: calc(50% - 160px + 284px); top: 920px; }
+  #s-story .el[data-e="1712939613086"] { left: calc(50% - 160px + 284px); top: 946px; }
+  #s-story .el[data-e="1712934299099"] { left: calc(50% - 160px + 271px); top: 895px; }
+  #s-story .el[data-e="1712939619000"] { left: calc(50% - 160px + 297px); top: 946px; }
+  #s-story .el[data-e="1712934291205"] { left: calc(50% - 160px + 245px); top: 946px; }
 }
