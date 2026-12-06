@@ -459,3 +459,43 @@
   #s-lucky .el[data-e="1713452789723"] { left: calc(50% - 160px + 87px); top: 112px; }
   #s-lucky .el[data-e="1715005196921"] { left: calc(50% - 160px + 196px); top: 112px; }
 }
+
+/* Project 2: the PictureThis demo video replaces lucky-photo-cover. Same click-to-play player as project 1;
+   it keeps the spot's width at its own 16:9 height, and is clickable. */
+#s-lucky .el[data-e="1713451904329"] { height: auto; pointer-events: auto; }
+/* Project 2: the video is taller than the strip it replaced, so what sits under it moves down by the
+   difference (on desktop it also starts 14px lower to clear the lead-in) and the section grows to match. */
+@media screen and (min-width: 1200px) {
+  #s-lucky .el[data-e="1713451904329"] { top: 418px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 683px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 719px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 852px; }
+}
+@media screen and (min-width: 960px) and (max-width: 1199px) {
+  #s-lucky .el[data-e="1713452048892"] { top: 683px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 719px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 845px; }
+}
+@media screen and (min-width: 640px) and (max-width: 959px) {
+  #s-lucky .el[data-e="1713452080979"] { top: 595px; }
+}
+@media screen and (min-width: 414px) and (max-width: 639px) {
+  #s-lucky .el[data-e="1713451946614"] { top: 556px; }
+  #s-lucky .el[data-e="1713451998729"] { top: 586px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 605px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 639px; }
+  #s-lucky .el[data-e="1714038661400"], #s-lucky .el[data-e="1714038681019"] { top: 568px; }
+  #s-lucky .el[data-e="1714038691536"], #s-lucky .el[data-e="1714038701267"] { top: 601px; }
+  #s-lucky .el[data-e="1714038996611"], #s-lucky .el[data-e="1714038996625"] { top: 556px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 742px; }
+}
+@media screen and (max-width: 413px) {
+  #s-lucky .el[data-e="1713451946614"] { top: 479px; }
+  #s-lucky .el[data-e="1713451998729"] { top: 509px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 525px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 559px; }
+  #s-lucky .el[data-e="1714038661400"], #s-lucky .el[data-e="1714038681019"] { top: 490px; }
+  #s-lucky .el[data-e="1714038691536"], #s-lucky .el[data-e="1714038701267"] { top: 523px; }
+  #s-lucky .el[data-e="1714038996611"], #s-lucky .el[data-e="1714038996625"] { top: 479px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 661px; }
+}

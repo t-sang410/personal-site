@@ -41,8 +41,8 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `lucky-image-8` | 51 |
 | `lucky-image-9` | 11 |
 | `lucky-image-10` | 11 |
-| `lucky-photo-cover` | 436 |
-| `lucky-photo-c` | 436 |
+| `lucky-photo-cover` | done (replaced by the demo video, public/media/picturethis-demo.mp4) |
+| `lucky-photo-c` | removed (it sat on top of the cover spot, which is now the video) |
 | `carpet-spray` | 86 |
 | `carpet-watch` | 70 |
 | `carpet-icon` | 123 |
