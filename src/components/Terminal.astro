@@ -7,7 +7,8 @@ const {
   title = 'Terminal',
   lines = [
     { cmd: 'whoami', out: ['adam tsang'] },
-    { cmd: 'cat quote.txt', out: ['"Ex aliqua, ipsum’a est est dolor veniam, magna’a a minim."'] },
+    { cmd: 'location', out: ['vancouver'] },
+    { cmd: 'cat inspirational_quote.txt', out: ['"Do the best you can until you know better. Then when you know better, do better."'] },
   ],
 } = Astro.props;
 const prompt = '~ $';
@@ -88,10 +89,10 @@ const plain = lines.map((l) => [`${prompt} ${l.cmd}`, ...(l.out ?? [])].join('\n
   .term-screen {
     flex: 1;
     min-height: 0;
-    padding: 3.2cqw 4cqw;
+    padding: 2.6cqw 4cqw;
   }
   .term-text {
-    font: 500 max(3.75cqw, 10.5px)/1.45 var(--mono);
+    font: 500 max(3.75cqw, 10.5px)/1.35 var(--mono);
     letter-spacing: -0.02em;
     color: #fafafa;
   }
