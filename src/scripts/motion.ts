@@ -249,12 +249,15 @@ let rt = 0;
 addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(measureScroll, 150); });
 addEventListener('load', measureScroll);
 
-/* ---------- demo videos: the play button starts the video and hides until it ends ---------- */
+/* ---------- demo videos: a clean preview (poster + play button, no player bar) until it plays ----------
+   The markup keeps `controls` so the video still works without JavaScript; here they are hidden for the
+   preview, shown once it starts, and hidden again when it ends. */
 document.querySelectorAll<HTMLElement>('.demo').forEach((wrap) => {
   const video = wrap.querySelector('video');
   const button = wrap.querySelector<HTMLButtonElement>('.demo-play');
   if (!video || !button) return;
+  video.controls = false;
   button.addEventListener('click', () => { video.play(); });
-  video.addEventListener('play', () => wrap.classList.add('playing'));
-  video.addEventListener('ended', () => wrap.classList.remove('playing'));
+  video.addEventListener('play', () => { wrap.classList.add('playing'); video.controls = true; });
+  video.addEventListener('ended', () => { wrap.classList.remove('playing'); video.controls = false; video.load(); });
 });
