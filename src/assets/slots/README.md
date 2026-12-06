@@ -11,9 +11,10 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `hero-netflix` | done (pixel icon, label "Netflix") |
 | `hero-camera` | done (pixel icon, label "Camera") |
 | `hero-rubiks-cube` | done (pixel icon, label "Rubik’s Cube") |
-| `hero-vitasoy` | done (pixel icon, label "Vitasoy") |
-| `hero-christmas` | done (pixel icon, label "Christmas") |
+| `hero-vitasoy` | done (pixel icon, label "Lemon Tea") |
+| `hero-trash` | done (pixel icon, label "Trash") |
 | `hero-soccer` | done (pixel icon, label "Soccer") |
+| `hero-music` | done (pixel icon, label "Music") |
 | `loader-mac` | 200 |
 | `loader-hello-mac` | 200 |
 | `loader-mac-face` | 200 |

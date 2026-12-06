@@ -117,26 +117,18 @@ def books():
         p.paint(line(x1 - 5, y0 + 1, x1 - 5, y1 - 1))            # cover edge
     return p
 
-def christmas():
+def trash():
+    """The classic desktop trash can: lid with a handle, ribbed can."""
     p = Pic()
-    tiers = poly([(16, 4), (22.5, 12), (9.5, 12)]) | poly([(16, 8), (25, 19), (7, 19)]) | poly([(16, 13), (28, 26), (4, 26)])
-    trunk = rect(13, 26, 18, 29)
-    p.stamp(tiers | trunk)
-    p.paint(line(4, 26, 28, 26))
-    # garland dots and ornaments
-    for (x, y) in ((14, 9), (18, 11), (11, 16), (16, 15), (21, 17), (9, 22), (14, 21), (19, 23), (24, 23), (16, 19)):
-        p.paint({(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)} if (x, y) in ((11, 16), (21, 17), (9, 22), (24, 23), (16, 19)) else {(x, y)})
-    # star on top
-    star_k, star_w = art([
-        "  #  ",
-        " ### ",
-        "#####",
-        " ### ",
-        " # # ",
-    ], 14, 0)
-    p.paint({(x, y) for (x, y) in star_k})
+    p.stamp(rect(12, 2, 19, 5) - rect(14, 4, 17, 5))                    # handle
+    p.stamp(rect(4, 5, 27, 9))                                           # lid
+    p.paint(line(5, 7, 26, 7))
+    body = poly([(6, 9.5), (26, 9.5), (24, 30.5), (8, 30.5)])
+    p.stamp(body)
+    for x0, x1 in ((10, 11), (13, 13), (16, 16), (19, 19), (22, 21)):   # ribs, slightly fanned
+        p.paint(line(x0, 12, x1, 27))
+    p.paint(line(8, 28, 24, 28) & body)                                  # bottom rim
     return p
-
 
 def soccer():
     p = Pic()
@@ -322,10 +314,32 @@ def camera():
     return p
 
 
+def music():
+    """Two beamed eighth notes."""
+    p = Pic()
+
+    def head(cx, cy):  # a tilted oval note head
+        a = math.radians(-22)
+        out = set()
+        for y in range(N):
+            for x in range(N):
+                dx, dy = x + 0.5 - cx, y + 0.5 - cy
+                u = dx * math.cos(a) + dy * math.sin(a)
+                v = -dx * math.sin(a) + dy * math.cos(a)
+                if (u / 4.6) ** 2 + (v / 3.3) ** 2 <= 1:
+                    out.add((x, y))
+        return out
+    p.paint(head(8.5, 25.5) | head(23.5, 22.5))
+    p.paint(rect(11, 6, 12, 25) | rect(26, 3, 27, 22))                  # stems
+    p.paint(poly([(11, 5.5), (28, 1.5), (28, 6.5), (11, 10.5)]))        # beam
+    p.paint(poly([(11, 11.5), (28, 7.5), (28, 10), (11, 14)]))          # second beam
+    p.paint({(6, 24), (7, 23), (21, 21), (22, 20)}, Wt)                 # shine on the heads
+    return p
+
 ICONS = [
-    ('hero-chess', chess), ('hero-books', books), ('hero-christmas', christmas), ('hero-soccer', soccer),
+    ('hero-chess', chess), ('hero-books', books), ('hero-trash', trash), ('hero-soccer', soccer),
     ('hero-rubiks-cube', rubiks), ('hero-hong-kong', hongkong), ('hero-netflix', netflix),
-    ('hero-vitasoy', vitasoy), ('hero-cat', cat), ('hero-camera', camera),
+    ('hero-vitasoy', vitasoy), ('hero-cat', cat), ('hero-camera', camera), ('hero-music', music),
 ]
 
 
@@ -367,7 +381,7 @@ if __name__ == '__main__':
         open(os.path.join(out_dir, name + '.svg'), 'w').write(svg(p))
     S, cols, gap = 6, 5, 4
     cw = (N + gap) * S
-    W, H = cw * cols, cw * 2
+    W, H = cw * cols, cw * -(-len(pics) // cols)
     blue_a, blue_b = (0xdd, 0xef, 0xff), (0x82, 0xc3, 0xff)
     rows = []
     for Y in range(H):

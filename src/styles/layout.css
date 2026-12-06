@@ -85,3 +85,11 @@
   #s-hero .el[data-e="1714048305649"] { top: 555px; }
   #s-hero .el[data-e="1714048446612"] { top: 549px; }
 }
+
+/* Home page: the extra Music icon (not in the reference layout), placed in the emptiest spot at each size. */
+#s-hero .el[data-e="music"] { z-index: 26; }
+@media screen and (min-width: 1200px) { #s-hero .el[data-e="music"] { left: calc(50% - 600px + 824px); top: 539px; width: 65px; } }
+@media screen and (min-width: 960px) and (max-width: 1199px) { #s-hero .el[data-e="music"] { left: calc(50% - 480px + 56px); top: 539px; width: 64px; } }
+@media screen and (min-width: 640px) and (max-width: 959px) { #s-hero .el[data-e="music"] { left: calc(50% - 320px + 26px); top: 413px; width: 45px; } }
+@media screen and (min-width: 414px) and (max-width: 639px) { #s-hero .el[data-e="music"] { left: calc(50% - 207px + 348px); top: 447px; width: 54px; } }
+@media screen and (max-width: 413px) { #s-hero .el[data-e="music"] { left: calc(50% - 160px + 200px); top: 577px; width: 54px; } }
