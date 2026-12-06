@@ -1,11 +1,11 @@
 ---
 // One asset slot. Put a file named `<name>.png|jpg|gif|svg|webp` in src/assets/slots/
 // and it shows here; until then a labelled placeholder holds the space.
-interface Props { name: string; ratio?: number }
-const { name, ratio } = Astro.props;
+interface Props { name: string; ratio?: number; alt?: string }
+const { name, ratio, alt = '' } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/slots/*.{png,jpg,jpeg,gif,svg,webp}', { eager: true });
 const hit = Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === name);
 ---
 {hit
-  ? <img class="at-img" src={hit[1].default.src} alt="" loading="lazy" decoding="async" draggable="false" />
+  ? <img class="at-img" src={hit[1].default.src} alt={alt} loading="lazy" decoding="async" draggable="false" />
   : <div class="slot" style={ratio ? `aspect-ratio: 1 / ${ratio}` : undefined} title={name}><span>{name}</span></div>}
