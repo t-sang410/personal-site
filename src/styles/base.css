@@ -135,8 +135,20 @@ a { color: inherit; }
 }
 .drag .at-img { image-rendering: pixelated; }
 
-/* Project demo video (muted, looping); paused on its poster frame for reduced motion */
+/* Project demo video: click to play, with a pixel-style play button over the poster until it starts */
+.demo { position: relative; }
 .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid #000; box-sizing: border-box; background: #f4f0cb; }
+.demo-play {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0;
+  background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 #000; cursor: pointer;
+}
+.demo-play::before { /* triangle */
+  content: ''; position: absolute; left: 24px; top: 18px; border-style: solid; border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent #000;
+}
+.demo-play:hover { background: #ffd985; }
+.demo-play:focus-visible { outline: 3px solid #82c3ff; outline-offset: 2px; }
+.demo.playing .demo-play { display: none; }
 
 /* ---------- Asset slots (placeholders until art is added) ---------- */
 .slot {

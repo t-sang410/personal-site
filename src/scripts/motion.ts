@@ -249,7 +249,12 @@ let rt = 0;
 addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(measureScroll, 150); });
 addEventListener('load', measureScroll);
 
-/* ---------- autoplaying demo videos: stay paused on the poster frame for reduced motion ---------- */
-if (reduced) {
-  document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => { v.autoplay = false; v.pause(); });
-}
+/* ---------- demo videos: the play button starts the video and hides until it ends ---------- */
+document.querySelectorAll<HTMLElement>('.demo').forEach((wrap) => {
+  const video = wrap.querySelector('video');
+  const button = wrap.querySelector<HTMLButtonElement>('.demo-play');
+  if (!video || !button) return;
+  button.addEventListener('click', () => { video.play(); });
+  video.addEventListener('play', () => wrap.classList.add('playing'));
+  video.addEventListener('ended', () => wrap.classList.remove('playing'));
+});
