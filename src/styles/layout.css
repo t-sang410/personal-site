@@ -292,3 +292,6 @@
   #s-window1 .el[data-e="1712939868185"] { left: calc(50% - 160px + 65px); top: 92px; }
   #s-window1 .el[data-e="1715002586361"] { left: calc(50% - 160px + 156px); top: 92px; }
 }
+/* Project 1, smallest phones: this paragraph had no left position of its own and inherited the 414 layout's,
+   which put it 32px off the left edge. Placed explicitly, narrow enough to stay clear of the tilted image. */
+@media screen and (max-width: 413px) { #s-window1 .el[data-e="1712941401539"] { left: calc(50% - 160px + 10px); width: 205px; } }
