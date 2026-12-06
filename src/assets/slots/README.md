@@ -4,21 +4,21 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 
 | Slot name | Shown at (px wide, desktop) |
 |---|---|
+| `hero-chess` | done (pixel icon, label "Chess") |
+| `hero-cat` | done (pixel icon, label "Cat") |
+| `hero-hong-kong` | done (pixel icon, label "Hong Kong") |
+| `hero-books` | done (pixel icon, label "Books") |
+| `hero-netflix` | done (pixel icon, label "Netflix") |
+| `hero-camera` | done (pixel icon, label "Camera") |
+| `hero-rubiks-cube` | done (pixel icon, label "Rubik’s Cube") |
+| `hero-vitasoy` | done (pixel icon, label "Vitasoy") |
+| `hero-christmas` | done (pixel icon, label "Christmas") |
+| `hero-soccer` | done (pixel icon, label "Soccer") |
 | `loader-mac` | 200 |
 | `loader-hello-mac` | 200 |
 | `loader-mac-face` | 200 |
 | `menubar-logo` | 19 |
 | `menubar-menu-icon` | 20 |
-| `hero-bomb` | 83 |
-| `hero-clarus` | 64 |
-| `hero-command` | 70 |
-| `hero-floppy` | 81 |
-| `hero-fonts` | 72 |
-| `hero-macpaint` | 65 |
-| `hero-happymac` | 75 |
-| `hero-trash` | 75 |
-| `hero-stitch` | 81 |
-| `hero-hog` | 83 |
 | `story-bucket` | 360 |
 | `story-photo-cover` | 113 |
 | `story-photo-b` | 113 |

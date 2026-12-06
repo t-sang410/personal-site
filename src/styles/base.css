@@ -122,6 +122,14 @@ a { color: inherit; }
 /* Yellow marker highlight that follows the text across line breaks */
 .hl { background: #ffd985; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
+/* Labels under the home page desktop icons, in the small pixel type */
+.icon-label {
+  /* centred on the icon even when the label is wider than it */
+  display: block; width: max-content; margin: 1px 0 0 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 400 11px/1.1 var(--mono); -webkit-text-stroke: 0.03em currentColor; color: #000;
+}
+.drag .at-img { image-rendering: pixelated; }
+
 /* ---------- Asset slots (placeholders until art is added) ---------- */
 .slot {
   width: 100%; min-height: 8px; box-sizing: border-box;
