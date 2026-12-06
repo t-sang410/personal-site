@@ -248,3 +248,8 @@ addEventListener('scroll', () => requestAnimationFrame(updateScroll), { passive:
 let rt = 0;
 addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(measureScroll, 150); });
 addEventListener('load', measureScroll);
+
+/* ---------- autoplaying demo videos: stay paused on the poster frame for reduced motion ---------- */
+if (reduced) {
+  document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => { v.autoplay = false; v.pause(); });
+}

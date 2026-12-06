@@ -295,3 +295,52 @@
 /* Project 1, smallest phones: this paragraph had no left position of its own and inherited the 414 layout's,
    which put it 32px off the left edge. Placed explicitly, narrow enough to stay clear of the tilted image. */
 @media screen and (max-width: 413px) { #s-window1 .el[data-e="1712941401539"] { left: calc(50% - 160px + 10px); width: 205px; } }
+
+/* Project 1: two paragraphs moved out of the old quote box (which is now the demo video).
+   "It never submits..." lines up with "It scrapes..."; "For top roles..." with "Claude decides...". */
+#s-window1 .el[data-e="p1-never"], #s-window1 .el[data-e="p1-review"] { z-index: 9; }
+#s-window1 .el[data-e="p1-never"] .at, #s-window1 .el[data-e="p1-review"] .at { color: #000; font-size: 13px; font-family: var(--mono); line-height: 1.25; font-weight: 500; letter-spacing: -0.5px; }
+@media screen and (max-width: 639px) { #s-window1 .el[data-e="p1-never"] .at, #s-window1 .el[data-e="p1-review"] .at { font-size: 12px; } }
+/* Positions: video keeps image-1's spot on desktop and 960; on 640 the books move under it; on phones the
+   video stacks under the paragraphs and the window (and section) grow to fit. */
+@media screen and (min-width: 1200px) {
+  #s-window1 .el[data-e="p1-never"] { left: calc(50% - 600px + 519px); top: 536px; width: 267px; }
+  #s-window1 .el[data-e="p1-review"] { left: calc(50% - 600px + 610px); top: 595px; width: 230px; }
+  /* the single book tips over on scroll and lands 120px left: keep it below the paragraph */
+  #s-window1 .el[data-e="1712942571220"] { top: 572px; }
+  #s-window1 .el[data-e="1712942593501"] { top: 601px; }
+}
+@media screen and (min-width: 960px) and (max-width: 1199px) {
+  #s-window1 .el[data-e="p1-never"] { left: calc(50% - 480px + 411px); top: 535px; width: 255px; }
+  #s-window1 .el[data-e="p1-review"] { left: calc(50% - 480px + 487px); top: 594px; width: 180px; }
+  #s-window1 .el[data-e="1712942571220"] { top: 587px; }
+  #s-window1 .el[data-e="1712942593501"] { top: 617px; }
+}
+@media screen and (min-width: 640px) and (max-width: 959px) {
+  #s-window1 .el[data-e="p1-never"] { left: calc(50% - 320px + 326px); top: 476px; width: 263px; }
+  #s-window1 .el[data-e="p1-review"] { left: calc(50% - 320px + 326px); top: 535px; width: 263px; }
+  #s-window1 .el[data-e="1712942571220"] { left: calc(50% - 320px + 180px); top: 587px; }
+  #s-window1 .el[data-e="1712942593501"] { left: calc(50% - 320px + 165px); top: 612px; }
+  #s-window1 .ab, #s-window1 .ab-fill { height: 724px; }
+  #s-window1 .el[data-e="1712940491446"] { height: 710px; }
+}
+@media screen and (min-width: 414px) and (max-width: 639px) {
+  #s-window1 .el[data-e="p1-never"] { left: calc(50% - 207px + 114px); top: 432px; width: 278px; }
+  #s-window1 .el[data-e="p1-review"] { left: calc(50% - 207px + 15px); top: 472px; width: 276px; }
+  #s-window1 .el[data-e="1712941265841"] { left: calc(50% - 207px + 63px); top: 548px; }
+  #s-window1 .ab, #s-window1 .ab-fill { height: 742px; }
+  #s-window1 .el[data-e="1712940491446"] { height: 725px; }
+}
+@media screen and (max-width: 413px) {
+  #s-window1 .el[data-e="p1-never"] { left: calc(50% - 160px + 91px); top: 446px; width: 218px; }
+  #s-window1 .el[data-e="p1-review"] { left: calc(50% - 160px + 10px); top: 501px; width: 205px; }
+  #s-window1 .el[data-e="1712941265841"] { left: calc(50% - 160px + 17px); top: 592px; }
+  #s-window1 .ab, #s-window1 .ab-fill { height: 785px; }
+  #s-window1 .el[data-e="1712940491446"] { height: 783px; }
+}
+/* Project 1, 640 layout: the lead-in wraps to three lines here, so it and the source line sit a little higher
+   to keep "EVERY APPLICATION." clear of "It scrapes...". */
+@media screen and (min-width: 640px) and (max-width: 959px) {
+  #s-window1 .el[data-e="1712939810843"] { top: 205px; }
+  #s-window1 .el[data-e="1712939810839"] { top: 250px; }
+}

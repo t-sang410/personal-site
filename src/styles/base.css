@@ -135,6 +135,9 @@ a { color: inherit; }
 }
 .drag .at-img { image-rendering: pixelated; }
 
+/* Project demo video (muted, looping); paused on its poster frame for reduced motion */
+.demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid #000; box-sizing: border-box; background: #f4f0cb; }
+
 /* ---------- Asset slots (placeholders until art is added) ---------- */
 .slot {
   width: 100%; min-height: 8px; box-sizing: border-box;
