@@ -249,3 +249,46 @@
 /* Menu bar logo (pixel-art head): centred in the 29px bar. The copied layout centred it with a zero
    half-height, so it sat 15px down and hung below the bar. Hidden below 960px, as in the reference. */
 @media screen and (min-width: 960px) { #s-menubar .el[data-e="1712926922463"] { top: 5px; } }
+
+/* Project 1 header: “New-grad hiring is down 65%” (SignalFire State of Talent 2026: big tech, vs 2019).
+   Same format as the placeholder it replaces: curly quotes, staggered two lines, the second indented.
+   Each word block is sized to its text; on phones the type is a little smaller so the longer words fit. */
+#s-window1 .el[data-e="1712939810835"], #s-window1 .el[data-e="1712939862390"], #s-window1 .el[data-e="1715002526674"], #s-window1 .el[data-e="1712939868185"], #s-window1 .el[data-e="1715002586361"] { width: max-content; }
+#s-window1 .el[data-e="1712939810835"] .at, #s-window1 .el[data-e="1712939862390"] .at, #s-window1 .el[data-e="1715002526674"] .at, #s-window1 .el[data-e="1712939868185"] .at, #s-window1 .el[data-e="1715002586361"] .at { white-space: nowrap; }
+@media screen and (min-width: 414px) and (max-width: 639px) { #s-window1 .el[data-e="1712939810835"] .at, #s-window1 .el[data-e="1712939862390"] .at, #s-window1 .el[data-e="1715002526674"] .at, #s-window1 .el[data-e="1712939868185"] .at, #s-window1 .el[data-e="1715002586361"] .at { font-size: 40px; } }
+@media screen and (max-width: 413px) { #s-window1 .el[data-e="1712939810835"] .at, #s-window1 .el[data-e="1712939862390"] .at, #s-window1 .el[data-e="1715002526674"] .at, #s-window1 .el[data-e="1712939868185"] .at, #s-window1 .el[data-e="1715002586361"] .at { font-size: 32px; } }
+@media screen and (min-width: 1200px) {
+  #s-window1 .el[data-e="1712939810835"] { left: calc(50% - 600px + 155px); top: 79px; }
+  #s-window1 .el[data-e="1712939862390"] { left: calc(50% - 600px + 565px); top: 79px; }
+  #s-window1 .el[data-e="1715002526674"] { left: calc(50% - 600px + 852px); top: 79px; }
+  #s-window1 .el[data-e="1712939868185"] { left: calc(50% - 600px + 516px); top: 149px; }
+  #s-window1 .el[data-e="1715002586361"] { left: calc(50% - 600px + 721px); top: 149px; }
+}
+@media screen and (min-width: 960px) and (max-width: 1199px) {
+  #s-window1 .el[data-e="1712939810835"] { left: calc(50% - 480px + 65px); top: 81px; }
+  #s-window1 .el[data-e="1712939862390"] { left: calc(50% - 480px + 475px); top: 81px; }
+  #s-window1 .el[data-e="1715002526674"] { left: calc(50% - 480px + 762px); top: 81px; }
+  #s-window1 .el[data-e="1712939868185"] { left: calc(50% - 480px + 406px); top: 151px; }
+  #s-window1 .el[data-e="1715002586361"] { left: calc(50% - 480px + 611px); top: 151px; }
+}
+@media screen and (min-width: 640px) and (max-width: 959px) {
+  #s-window1 .el[data-e="1712939810835"] { left: calc(50% - 320px + 21px); top: 67px; }
+  #s-window1 .el[data-e="1712939862390"] { left: calc(50% - 320px + 383px); top: 67px; }
+  #s-window1 .el[data-e="1715002526674"] { left: calc(50% - 320px + 103px); top: 129px; }
+  #s-window1 .el[data-e="1712939868185"] { left: calc(50% - 320px + 212px); top: 129px; }
+  #s-window1 .el[data-e="1715002586361"] { left: calc(50% - 320px + 393px); top: 129px; }
+}
+@media screen and (min-width: 414px) and (max-width: 639px) {
+  #s-window1 .el[data-e="1712939810835"] { left: calc(50% - 207px + 9px); top: 60px; }
+  #s-window1 .el[data-e="1712939862390"] { left: calc(50% - 207px + 239px); top: 60px; }
+  #s-window1 .el[data-e="1715002526674"] { left: calc(50% - 207px + 15px); top: 100px; }
+  #s-window1 .el[data-e="1712939868185"] { left: calc(50% - 207px + 84px); top: 100px; }
+  #s-window1 .el[data-e="1715002586361"] { left: calc(50% - 207px + 199px); top: 100px; }
+}
+@media screen and (max-width: 413px) {
+  #s-window1 .el[data-e="1712939810835"] { left: calc(50% - 160px + 10px); top: 60px; }
+  #s-window1 .el[data-e="1712939862390"] { left: calc(50% - 160px + 192px); top: 60px; }
+  #s-window1 .el[data-e="1715002526674"] { left: calc(50% - 160px + 10px); top: 92px; }
+  #s-window1 .el[data-e="1712939868185"] { left: calc(50% - 160px + 65px); top: 92px; }
+  #s-window1 .el[data-e="1715002586361"] { left: calc(50% - 160px + 156px); top: 92px; }
+}
