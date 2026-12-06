@@ -353,3 +353,11 @@
 
 /* Project 1 video is clickable (the copied layout disabled pointer events on this image spot) */
 #s-window1 .el[data-e="1712941265841"] { pointer-events: auto; }
+
+/* Project 1: the Claude logo (window1-image-2) sits above the text, so at each layout it goes to the nearest
+   spot where its rays, tilted 20deg and wiggling +/-3deg, stay clear of every line of text. */
+@media screen and (min-width: 1200px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 600px + 739px); top: 220px; } }
+@media screen and (min-width: 960px) and (max-width: 1199px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 480px + 672px); top: 225px; } }
+@media screen and (min-width: 640px) and (max-width: 959px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 320px + 79px); top: 305px; } }
+@media screen and (min-width: 414px) and (max-width: 639px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 207px + 289px); top: 310px; width: 129px; } }
+@media screen and (max-width: 413px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 160px + 199px); top: 475px; width: 129px; } }

@@ -25,7 +25,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `story-hk-flag` | done (pixel art, tools/draw_story_art.py; `story-hk-flag-hover` is the greyscale hover copy) |
 | `story-bucket` | done (photo) |
 | `window1-image-1` | done (replaced by the demo video, public/media/claude-job-search-demo.mp4) |
-| `window1-image-2` | 231 |
+| `window1-image-2` | done (Claude logo, simple vector SVG) |
 | `window1-books` | 182 |
 | `window1-one-book` | removed (replaced by the "View on GitHub" button) |
 | `window1-hog` | 131 |
