@@ -322,7 +322,7 @@
 @media screen and (min-width: 640px) and (max-width: 959px) {
   #s-window1 .el[data-e="p1-never"] { left: calc(50% - 320px + 326px); top: 476px; width: 263px; }
   #s-window1 .el[data-e="p1-review"] { left: calc(50% - 320px + 326px); top: 535px; width: 263px; }
-  #s-window1 .el[data-e="1712942571220"] { left: calc(50% - 320px + 180px); top: 440px; }
+  #s-window1 .el[data-e="1712942571220"] { left: calc(50% - 320px + 180px); top: 468px; }
   #s-window1 .el[data-e="p1-github"] { left: calc(50% - 320px + 326px); top: 612px; }
   #s-window1 .el[data-e="1712941265841"] { left: calc(50% - 320px + 20px); top: 667px; width: 600px; }
   #s-window1 .ab, #s-window1 .ab-fill { height: 1031px; }
