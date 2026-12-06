@@ -18,7 +18,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `loader-mac` | 200 |
 | `loader-hello-mac` | 200 |
 | `loader-mac-face` | 200 |
-| `menubar-logo` | 19 |
+| `menubar-logo` | done (19px pixel-art head, tools/draw_story_art.py) |
 | `menubar-menu-icon` | 20 |
 | `story-face` | done (pixel art, tools/draw_story_art.py; `story-face-hover` is the greyscale hover copy) |
 | `story-vlt` | done (VLT pixel art; `story-vlt-hover` is the greyscale hover copy) |

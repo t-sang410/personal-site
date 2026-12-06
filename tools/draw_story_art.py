@@ -1,6 +1,7 @@
 """Pixel art for the About Me cards, each with a white sticker outline on a transparent background.
 
   story-face      a generic smiling guy: dark messy hair, black shirt, bag strap
+  menubar-logo    a 19px head for the top-left of the menu bar (same character as story-face)
   story-hk-flag   the Hong Kong flag waving on a pole: red field, white swirled bauhinia with a red star per petal
 
 Usage: python3 tools/draw_story_art.py src/assets/slots
@@ -12,16 +13,17 @@ N = 32
 
 
 class Art:
-    def __init__(self, pal):
+    def __init__(self, pal, size=N):
         self.pal = pal
-        self.g = [['.'] * N for _ in range(N)]
+        self.n = size
+        self.g = [['.'] * size for _ in range(size)]
 
     def put(self, x, y, c):
-        if 0 <= x < N and 0 <= y < N:
+        if 0 <= x < self.n and 0 <= y < self.n:
             self.g[y][x] = c
 
     def get(self, x, y):
-        return self.g[y][x] if 0 <= x < N and 0 <= y < N else '.'
+        return self.g[y][x] if 0 <= x < self.n and 0 <= y < self.n else '.'
 
     def rect(self, x0, y0, x1, y1, c):
         for y in range(y0, y1 + 1):
@@ -29,14 +31,14 @@ class Art:
                 self.put(x, y, c)
 
     def ellipse(self, cx, cy, rx, ry, c, cond=lambda x, y: True):
-        for y in range(N):
-            for x in range(N):
+        for y in range(self.n):
+            for x in range(self.n):
                 if ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1 and cond(x, y):
                     self.put(x, y, c)
 
     def poly(self, pts, c):
-        for y in range(N):
-            for x in range(N):
+        for y in range(self.n):
+            for x in range(self.n):
                 px, py, inside, j = x + .5, y + .5, False, len(pts) - 1
                 for i in range(len(pts)):
                     (xi, yi), (xj, yj) = pts[i], pts[j]
@@ -48,20 +50,20 @@ class Art:
 
     def outline(self, c='W'):
         """White sticker outline: every empty pixel touching the figure (including diagonally)."""
-        fig = {(x, y) for y in range(N) for x in range(N) if self.g[y][x] != '.'}
-        for y in range(N):
-            for x in range(N):
+        fig = {(x, y) for y in range(self.n) for x in range(self.n) if self.g[y][x] != '.'}
+        for y in range(self.n):
+            for x in range(self.n):
                 if self.g[y][x] == '.' and any((x + dx, y + dy) in fig for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
                     self.g[y][x] = c
 
     def svg(self, colour=lambda c: c):
         by = {}
-        for y in range(N):
-            for x in range(N):
+        for y in range(self.n):
+            for x in range(self.n):
                 if self.g[y][x] != '.':
                     by.setdefault(self.g[y][x], []).append(f'M{x} {y}h1v1h-1z')
         paths = ''.join(f'<path fill="{colour(self.pal[k])}" d="{"".join(v)}"/>' for k, v in by.items())
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {N} {N}" shape-rendering="crispEdges">'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.n} {self.n}" shape-rendering="crispEdges">'
                 f'{paths}</svg>\n')
 
     def text(self):
@@ -193,6 +195,37 @@ def hk_flag():
     return a
 
 
+def menubar_head():
+    """19 x 19, so each art pixel is one screen pixel in the 19px menu bar slot on desktop. No outline (white bar)."""
+    a = Art({'H': '#1c1820', 'h': '#3d3440', 'S': '#f3cda6', 's': '#dca57c',
+             'E': '#1c1820', 'B': '#ee9f8c', 'M': '#a54b45', 'K': '#151515'}, size=19)
+    put = a.put
+    a.rect(4, 17, 14, 18, 'K')                     # shirt
+    a.rect(8, 15, 10, 17, 's')                     # neck
+    for y in (9, 10, 11):                          # ears
+        put(3, y, 's'); put(15, y, 's')
+    a.ellipse(9.5, 10, 5.7, 6.2, 'S')              # face
+    for y in range(4, 16):                         # shade its right edge
+        row = [x for x in range(19) if a.g[y][x] == 'S']
+        if row:
+            put(row[-1], y, 's')
+    a.ellipse(9.5, 6.2, 7, 5.4, 'H', cond=lambda x, y: y <= 6)   # hair cap
+    for x, y in [(4, 7), (5, 7), (6, 8), (7, 7), (8, 7), (9, 8), (10, 7), (11, 7), (12, 8), (13, 7), (14, 7)]:  # fringe
+        put(x, y, 'H')
+    for y in range(5, 10):                         # side hair
+        put(3, y, 'H'); put(15, y, 'H')
+    for x, y in [(6, 0), (9, 0), (10, 0), (13, 1)]:  # messy tufts
+        put(x, y, 'H')
+    for x, y in [(6, 2), (7, 2), (12, 3)]:          # shine
+        put(x, y, 'h')
+    for x, y in [(6, 10), (7, 10), (5, 11), (8, 11), (11, 10), (12, 10), (10, 11), (13, 11)]:  # happy closed eyes
+        put(x, y, 'E')
+    put(5, 12, 'B'); put(13, 12, 'B')               # blush
+    for x, y in [(8, 13), (11, 13), (9, 14), (10, 14)]:  # smile
+        put(x, y, 'M')
+    return a
+
+
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     for name, draw in (('story-face', face), ('story-hk-flag', hk_flag)):
@@ -200,3 +233,6 @@ if __name__ == '__main__':
         open(os.path.join(out, name + '.svg'), 'w').write(art.svg())
         open(os.path.join(out, name + '-hover.svg'), 'w').write(art.svg(grey))
         print(name + '\n' + art.text() + '\n')
+    head = menubar_head()
+    open(os.path.join(out, 'menubar-logo.svg'), 'w').write(head.svg())
+    print('menubar-logo\n' + head.text())

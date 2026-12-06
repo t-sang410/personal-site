@@ -245,3 +245,7 @@
   #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"], #s-story .el[data-e="1714550855286"], #s-story .el[data-e="1712933618674"] { width: 52px; }
   #s-story .el[data-e="1714550855286"], #s-story .el[data-e="1712933618674"] { top: 209px; }
 }
+
+/* Menu bar logo (pixel-art head): centred in the 29px bar. The copied layout centred it with a zero
+   half-height, so it sat 15px down and hung below the bar. Hidden below 960px, as in the reference. */
+@media screen and (min-width: 960px) { #s-menubar .el[data-e="1712926922463"] { top: 5px; } }
