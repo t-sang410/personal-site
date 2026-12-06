@@ -115,6 +115,13 @@ a { color: inherit; }
 @keyframes px-swap { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes px-swap-b { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
 
+/* Line break that only applies below desktop width (the home page headline is one line on desktop) */
+.nl-narrow { display: none; }
+@media (max-width: 1199px) { .nl-narrow { display: block; } }
+
+/* Yellow marker highlight that follows the text across line breaks */
+.hl { background: #ffd985; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
 /* ---------- Asset slots (placeholders until art is added) ---------- */
 .slot {
   width: 100%; min-height: 8px; box-sizing: border-box;

@@ -43,3 +43,45 @@
   #s-menubar .el[data-e="1713725941267"] { left: calc(50% - 480px + 245px); }
   #s-menubar .el[data-e="1713725955516"] { left: calc(50% - 480px + 309px); }
 }
+
+/* Home page note: headline, availability and degree. Laid out per screen size; the terminal and
+   a few icons shift on phones to make room. Kept last so these win over the rules above. */
+@media screen and (min-width: 1200px) {
+  #s-hero .el[data-e="1712922486931"] { width: 470px; }
+  #s-hero .el[data-e="1712922523552"] { width: 265px; }
+  #s-hero .el[data-e="1712922583123"] { left: calc(50% - 600px + 612px); top: 332px; width: 318px; }
+  #s-hero .el[data-e="1712922389708"] { height: 182px; }
+}
+@media screen and (min-width: 960px) and (max-width: 1199px) {
+  #s-hero .el[data-e="1712922523552"] { top: 336px; width: 265px; }
+  #s-hero .el[data-e="1712922583123"] { left: calc(50% - 480px + 487px); top: 392px; width: 270px; }
+  #s-hero .el[data-e="1712922389708"] { height: 197px; }
+  #s-hero .el[data-e="1714048346259"] { top: 475px; }
+  #s-hero .el[data-e="1714048513493"] { top: 470px; }
+}
+@media screen and (min-width: 640px) and (max-width: 959px) {
+  #s-hero .el[data-e="1712922583123"] { left: calc(50% - 320px + 365px); top: 300px; width: 166px; }
+  #s-hero .el[data-e="1712922389708"] { height: 216px; }
+  #s-hero .el[data-e="1714048346259"] { top: 405px; }
+  #s-hero .el[data-e="1714048513493"] { top: 405px; }
+}
+@media screen and (min-width: 414px) and (max-width: 639px) {
+  #s-hero .el[data-e="1712922523552"] { width: 210px; }
+  #s-hero .el[data-e="1712922583123"] { left: calc(50% - 207px + 113px); top: 310px; width: 271px; }
+  #s-hero .el[data-e="1712922389708"] { height: 166px; }
+  #s-hero .el[data-e="1712930890972"] { top: 360px; }
+  #s-hero .el[data-e="1714048200987"] { top: 514px; }
+  #s-hero .el[data-e="1714048446612"] { top: 516px; }
+  #s-hero .el[data-e="1714048513493"] { top: 375px; }
+}
+@media screen and (max-width: 413px) {
+  #s-hero .el[data-e="1712922523552"] { left: calc(50% - 160px + 80px); width: 210px; }
+  #s-hero .el[data-e="1712922583123"] { left: calc(50% - 160px + 35px); top: 306px; width: 258px; }
+  #s-hero .el[data-e="1712922389708"] { height: 162px; }
+  #s-hero .el[data-e="1712930890972"] { top: 356px; }
+  #s-hero .el[data-e="1714048513493"] { top: 524px; }
+  #s-hero .el[data-e="1714048735376"] { top: 516px; }
+  #s-hero .el[data-e="1714048200987"] { top: 555px; }
+  #s-hero .el[data-e="1714048305649"] { top: 555px; }
+  #s-hero .el[data-e="1714048446612"] { top: 549px; }
+}
