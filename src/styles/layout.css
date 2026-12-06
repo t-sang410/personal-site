@@ -499,3 +499,12 @@
   #s-lucky .el[data-e="1714038996611"], #s-lucky .el[data-e="1714038996625"] { top: 479px; }
   #s-lucky .ab, #s-lucky .ab-fill { height: 661px; }
 }
+
+/* PictureThis: one pixel-art camera (lens facing left) replaces the top-right 2x2 placeholder cluster and its two marks.
+   Width is a whole multiple of the 29-pixel art (4x on desktop, 2x on phones), centred where the cluster was. */
+#s-lucky .el[data-e="1714038681019"] .at-img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+@media (min-width:1200px) { #s-lucky .el[data-e="1714038681019"] { top: 94px; left: calc(50% - 600px + 1021px); width: 116px; } }
+@media (min-width:960px) and (max-width:1199px) { #s-lucky .el[data-e="1714038681019"] { top: 95px; left: calc(50% - 480px + 822px); width: 116px; } }
+@media (min-width:640px) and (max-width:959px) { #s-lucky .el[data-e="1714038681019"] { top: 290px; left: calc(50% - 320px + 544px); width: 58px; } }
+@media (min-width:414px) and (max-width:639px) { #s-lucky .el[data-e="1714038681019"] { top: 574px; left: calc(50% - 207px + 339px); width: 58px; } }
+@media (max-width:413px) { #s-lucky .el[data-e="1714038681019"] { top: 496px; left: calc(50% - 160px + 246px); width: 58px; } }

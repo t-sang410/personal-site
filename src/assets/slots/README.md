@@ -31,14 +31,11 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `window1-books` | done (Claude Code mascot, vector SVG) |
 | `window1-one-book` | removed (replaced by the "View on GitHub" button) |
 | `window1-hog` | 131 |
+| `lucky-camera` | done (pixel-art camera facing left, tools/draw_lucky_camera.py; replaced the top-right 2x2 cluster lucky-image-5..8 and its two marks) |
 | `lucky-image-1` | 51 |
 | `lucky-image-2` | 51 |
 | `lucky-image-3` | 51 |
 | `lucky-image-4` | 51 |
-| `lucky-image-5` | 51 |
-| `lucky-image-6` | 51 |
-| `lucky-image-7` | 51 |
-| `lucky-image-8` | 51 |
 | `lucky-image-9` | 11 |
 | `lucky-image-10` | 11 |
 | `lucky-photo-cover` | done (replaced by the demo video, public/media/picturethis-demo.mp4) |
