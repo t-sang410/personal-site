@@ -1,5 +1,10 @@
+dist/
+.astro/
 .DS_Store
 node_modules/
 
 # Local only: third-party design skills (about 40 MB).
 .claude/
+
+# Local only: other people's designs used as references.
+design-refs/

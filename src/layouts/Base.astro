@@ -1,0 +1,52 @@
+---
+import '../styles/base.css';
+import '../styles/layout.css';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'Adam Tsang',
+  description = 'Adam Tsang: software and AI.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeistMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <h1 class="sr-only">{title}</h1>
+    <slot />
+    <script is:inline>
+      // Each section is laid out at 1200 / 960 / 640 / 414 / 320 px wide.
+      // Sections marked "window" scale that layout to the full window width.
+      (function () {
+        var bps = [[1200, ''], [960, '-res-960'], [640, '-res-640'], [414, '-res-414'], [320, '-res-320']];
+        function scale() {
+          var w = document.documentElement.clientWidth;
+          var i = w >= 1200 ? 0 : w >= 960 ? 1 : w >= 640 ? 2 : w >= 414 ? 3 : 4;
+          document.querySelectorAll('.ab-wrap').forEach(function (s) {
+            var mode = null;
+            for (var j = i; j >= 0 && !mode; j--) mode = s.getAttribute('data-upscale' + bps[j][1]);
+            var z = mode === 'window' ? w / bps[i][0] : 1;
+            s.querySelector('.ab').style.zoom = z === 1 ? '' : String(z);
+          });
+        }
+        scale();
+        window.__scaleBoards = scale;
+        addEventListener('resize', scale);
+      })();
+    </script>
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

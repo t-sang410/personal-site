@@ -1,0 +1,147 @@
+/* Fonts: Geist Mono for everything, Geist Pixel for the pixel letters in the title.
+   Both from Vercel's free Geist family (SIL Open Font License, see public/fonts/GEIST-LICENSE.txt). */
+/* Weight 400 is the small pixel type (labels, nav, small print). The reference uses ChiKareGo2 here;
+   Geist Pixel shrunk to 80% stands in for it, so line lengths come out about the same. */
+@font-face { font-family: 'GeistMono'; src: url('/fonts/GeistPixel-Square.woff2') format('woff2'); font-weight: 400; size-adjust: 80%; font-display: swap; }
+@font-face { font-family: 'GeistMono'; src: url('/fonts/GeistMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'GeistMono'; src: url('/fonts/GeistMono-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'GeistPixel'; src: url('/fonts/GeistPixel-Square.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --mono: 'GeistMono', Arial, sans-serif;
+  --pixel: 'GeistPixel', 'GeistMono', monospace;
+  --ink: #000;
+  --yellow: #ffc239;
+  /* Two-tone checker textures, drawn at 2.5px per cell like an old Mac dither. */
+  --tex-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Crect width='5' height='5' fill='%23ddefff'/%3E%3Cpath d='M2.5 0h2.5v2.5H2.5zM0 2.5h2.5V5H0z' fill='%2382c3ff'/%3E%3C/svg%3E");
+  --tex-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Crect width='5' height='5' fill='%23fdfcf6'/%3E%3Cpath d='M2.5 0h2.5v2.5H2.5zM0 2.5h2.5V5H0z' fill='%23eae3a1'/%3E%3C/svg%3E");
+  --tex-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23fefefe'/%3E%3Cpath d='M2 0h2v2H2zM0 2h2v2H0z' fill='%23f5f5f5'/%3E%3C/svg%3E");
+  --tex-loader: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23fdfdfd'/%3E%3Cpath d='M2 0h2v2H2zM0 2h2v2H0z' fill='%23eaeaea'/%3E%3C/svg%3E");
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #dbdbdb var(--tex-page) fixed;
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+html { overflow-x: clip; }
+
+/* Menu bar stays at the top. The wrapper is fixed (not the board) so the board scales like the others. */
+#s-menubar { position: fixed; top: 0; left: 0; right: 0; z-index: 990; }
+#s-menubar .ab { position: relative !important; }
+a { color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Sections: each is a fixed-height board with absolutely positioned pieces,
+   laid out separately for 1200 / 960 / 640 / 414 / 320 wide screens (layout.css). */
+.ab-wrap { position: relative; }
+.ab { position: relative; width: 100%; overflow: hidden; }
+.ab-wrap[data-overflow='visible'] .ab { overflow: visible; }
+.ab-fill { position: absolute; inset: 0; pointer-events: none; }
+.anchor { position: relative; top: -30px; height: 0; }
+
+.el { position: absolute; box-sizing: border-box; }
+.el .at { display: block; box-sizing: border-box; width: 100%; }
+.el-shape .at { height: 100%; }
+.el-text .at { overflow-wrap: normal; word-break: normal; }
+.el-text .at a { color: inherit; }
+.el-button .at { height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
+.at-img { display: block; width: 100%; height: auto; }
+.el-shape .at-img { height: 100%; object-fit: cover; }
+.difference { mix-blend-mode: difference; }
+
+/* Draggable desktop icons */
+.drag { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.drag.dragging { cursor: grabbing; }
+.drag.dragging .at { transform: scale(0.9); }
+
+/* ---------- Redrawn textures and frames ---------- */
+.tex-blue .at { background: #b0d9ff var(--tex-blue) 0 0 / 5px 5px repeat !important; }
+.tex-blue.el-image .at { aspect-ratio: 1200 / 650; }
+.el-shape.tex-blue .at { aspect-ratio: auto; }
+
+.pixel-edge .at { aspect-ratio: 30 / 1; background: url('/textures/pixel-edge.svg') top left / 100% 100% no-repeat; }
+.pixel-edge--up .at { transform: scaleY(-1); }
+
+.win-body .at { background: #f4f0cb var(--tex-cream) 0 0 / 5px 5px repeat !important; border: 1px solid #000; }
+
+.win-bar .at { aspect-ratio: 1573 / 25; position: relative; background: #fff; border: 1px solid #000; }
+.win-bar .at::before,
+.win-bar .at::after {
+  content: ''; position: absolute; top: 18%; height: 64%; width: calc(44% - 3px);
+  background: repeating-linear-gradient(#000 0 1px, transparent 1px 2px);
+}
+.win-bar .at::before { left: 2px; }
+.win-bar .at::after { right: 2px; }
+
+.note-win .at { clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 0 100%); }
+.note-win .at::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 3px;
+  border-top: 1px solid #0e0e0e; border-bottom: 1px solid #0e0e0e;
+}
+.note-win::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 19px; height: 19px; box-sizing: border-box;
+  border-left: 1px solid #0e0e0e; border-bottom: 1px solid #0e0e0e;
+  background: linear-gradient(to bottom left, transparent calc(50% - 0.6px), #0e0e0e calc(50% - 0.6px) calc(50% + 0.6px), #f7f7f7 calc(50% + 0.6px));
+}
+
+/* Black stepped corners of the menu bar, like an old Mac screen */
+.corner .at { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0H5V1H3V2H2V3H1V5H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.corner--r .at { transform: scaleX(-1); }
+
+/* ---------- Title: ADAM TSANG, some letters flicker into pixel type ---------- */
+.title-word .at { white-space: nowrap; }
+.title-adam .at { transform: translateX(calc(0.5ch - 1px)); }
+.title-tsang .at { transform: translateX(calc(-0.5ch + 1px)); }
+/* On tablets and phones the title box is tight: shrink to 90% and keep the pair centred. */
+@media (max-width: 959px) {
+  .title-word .at { transform-origin: left center; }
+  .title-adam .at { transform: translateX(0.45ch) scale(0.9); }
+  .title-tsang .at { transform: translateX(-0.95ch) scale(0.9); }
+}
+.px-letter { position: relative; display: inline-block; }
+.px-letter .lt-b { position: absolute; left: 0; top: 0; font-family: var(--pixel); font-weight: 400; opacity: 0; -webkit-text-stroke: 0.045em currentColor; }
+.px-letter .lt-a, .px-letter .lt-b { animation: px-swap 2s steps(1) infinite; animation-delay: calc(var(--d) * 0.37s); }
+.px-letter .lt-b { animation-name: px-swap-b; }
+@keyframes px-swap { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes px-swap-b { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+/* ---------- Asset slots (placeholders until art is added) ---------- */
+.slot {
+  width: 100%; min-height: 8px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  outline: 1px dashed rgba(0, 0, 0, 0.45); outline-offset: -1px;
+  background: rgba(255, 255, 255, 0.45) repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.06) 0 4px, transparent 4px 8px);
+  font: 500 9px/1.1 var(--mono); color: rgba(0, 0, 0, 0.6); text-align: center; word-break: break-all;
+}
+.slot span { padding: 2px; }
+.slot-fill .slot { height: 100%; aspect-ratio: auto !important; }
+
+/* ---------- Loader and pop-ups ---------- */
+#s-loader { position: fixed; inset: 0; z-index: 100005; background: #eaeaea var(--tex-loader); transition: opacity 0.5s ease; }
+#s-loader .ab { height: 100vh !important; min-height: 650px; }
+#s-loader.done { opacity: 0; pointer-events: none; }
+html.no-js #s-loader { display: none; }
+
+.popup { position: fixed; inset: 0; z-index: 100010; display: none; overflow: auto; }
+.popup.open { display: block; }
+.popup-bg { position: fixed; inset: 0; }
+#sources-popup .popup-bg { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(50px); -webkit-backdrop-filter: blur(50px); }
+#menu-popup .popup-bg { background: #0e0e0e; }
+.popup .ab-wrap { position: relative; top: 50%; transform: translateY(-50%); }
+#menu-popup .ab-wrap { top: 0; transform: none; }
+.popup-close { position: fixed; top: 20px; right: 20px; z-index: 2; width: 32px; height: 32px; border: 0; background: none; cursor: pointer; font: 600 28px/1 var(--mono); }
+#sources-popup .popup-close { color: #1d1d1d; }
+#menu-popup .popup-close { color: #fafafa; }
+
+/* Elements hidden until their entrance animation runs */
+.js [data-animate-sbs-event='intoview'] .at, .js [data-animate-style] .at { will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .px-letter .lt-a, .px-letter .lt-b { animation: none; }
+}
