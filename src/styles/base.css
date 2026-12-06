@@ -45,7 +45,9 @@ a { color: inherit; }
 .anchor { position: relative; top: -30px; height: 0; }
 
 .el { position: absolute; box-sizing: border-box; }
-.el .at { display: block; box-sizing: border-box; width: 100%; }
+/* No border unless an element asks for one: layout.css sets a transparent border style on
+   most pieces, which on its own adds a 3px empty rim (a white line where pixel edges meet blue). */
+.el .at { display: block; box-sizing: border-box; width: 100%; border-width: 0; }
 .el-shape .at { height: 100%; }
 .el-text .at { overflow-wrap: normal; word-break: normal; }
 .el-text .at a { color: inherit; }
