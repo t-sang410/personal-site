@@ -362,39 +362,43 @@
 @media screen and (min-width: 414px) and (max-width: 639px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 207px + 289px); top: 310px; width: 129px; } }
 @media screen and (max-width: 413px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 160px + 199px); top: 475px; width: 129px; } }
 
-/* Project 1: tech-stack logos (Python, Node.js, SQLite, Playwright), a row near the Claude Code mascot */
+/* Project 1: tech-stack logos (Python, Node.js, SQLite, Playwright) in a 2x2 grid by the Claude Code mascot,
+   which is drawn a little smaller (same centre and baseline). Grid spots found clear of text, video, button and logo. */
 #s-window1 .el[data-e^="p1-stack-"] { z-index: 13; pointer-events: none; }
 @media screen and (min-width: 1200px) {
-  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 600px + 864px); top: 518px; width: 40px; }
-  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 600px + 916px); top: 518px; width: 40px; }
-  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 600px + 968px); top: 518px; width: 40px; }
-  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 600px + 1020px); top: 518px; width: 40px; }
+  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 600px + 906px); top: 473px; width: 50px; }
+  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 600px + 968px); top: 473px; width: 50px; }
+  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 600px + 906px); top: 535px; width: 50px; }
+  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 600px + 968px); top: 535px; width: 50px; }
+  #s-window1 .el[data-e="1712942571220"] { left: calc(50% - 600px + 888px); top: 600px; width: 146px; }
 }
 @media screen and (min-width: 960px) and (max-width: 1199px) {
-  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 480px + 699px); top: 533px; width: 40px; }
-  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 480px + 751px); top: 533px; width: 40px; }
-  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 480px + 803px); top: 533px; width: 40px; }
-  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 480px + 855px); top: 533px; width: 40px; }
+  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 480px + 750px); top: 488px; width: 50px; }
+  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 480px + 812px); top: 488px; width: 50px; }
+  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 480px + 750px); top: 550px; width: 50px; }
+  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 480px + 812px); top: 550px; width: 50px; }
+  #s-window1 .el[data-e="1712942571220"] { left: calc(50% - 480px + 715px); top: 617px; width: 162px; }
 }
 @media screen and (min-width: 640px) and (max-width: 959px) {
-  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 320px + 153px); top: 590px; width: 34px; }
-  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 320px + 197px); top: 590px; width: 34px; }
-  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 320px + 241px); top: 590px; width: 34px; }
-  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 320px + 285px); top: 590px; width: 34px; }
+  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 320px + 93px); top: 566px; width: 42px; }
+  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 320px + 145px); top: 566px; width: 42px; }
+  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 320px + 93px); top: 618px; width: 42px; }
+  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 320px + 145px); top: 618px; width: 42px; }
+  #s-window1 .el[data-e="1712942571220"] { left: calc(50% - 320px + 194px); top: 490px; width: 114px; }
 }
 @media screen and (min-width: 414px) and (max-width: 639px) {
-  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 207px + 186px); top: 533px; width: 30px; }
-  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 207px + 226px); top: 533px; width: 30px; }
-  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 207px + 266px); top: 533px; width: 30px; }
-  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 207px + 306px); top: 533px; width: 30px; }
+  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 207px + 297px); top: 488px; width: 38px; }
+  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 207px + 345px); top: 488px; width: 38px; }
+  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 207px + 297px); top: 536px; width: 38px; }
+  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 207px + 345px); top: 536px; width: 38px; }
 }
 @media screen and (max-width: 413px) {
-  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 160px + 10px); top: 618px; width: 26px; }
-  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 160px + 44px); top: 618px; width: 26px; }
-  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 160px + 78px); top: 618px; width: 26px; }
-  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 160px + 112px); top: 618px; width: 26px; }
-  /* no room beside the button here: the row sits under it and the video moves down */
-  #s-window1 .el[data-e="1712941265841"] { top: 660px; }
-  #s-window1 .ab, #s-window1 .ab-fill { height: 856px; }
-  #s-window1 .el[data-e="1712940491446"] { height: 854px; }
+  #s-window1 .el[data-e="p1-stack-1"] { left: calc(50% - 160px + 10px); top: 618px; width: 32px; }
+  #s-window1 .el[data-e="p1-stack-2"] { left: calc(50% - 160px + 50px); top: 618px; width: 32px; }
+  #s-window1 .el[data-e="p1-stack-3"] { left: calc(50% - 160px + 10px); top: 658px; width: 32px; }
+  #s-window1 .el[data-e="p1-stack-4"] { left: calc(50% - 160px + 50px); top: 658px; width: 32px; }
+  /* no room beside the button here: the grid sits under it and the video moves down */
+  #s-window1 .el[data-e="1712941265841"] { top: 706px; }
+  #s-window1 .ab, #s-window1 .ab-fill { height: 902px; }
+  #s-window1 .el[data-e="1712940491446"] { height: 900px; }
 }
