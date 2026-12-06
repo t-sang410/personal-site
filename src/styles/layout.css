@@ -137,7 +137,12 @@
    The photo is a portrait, so unlike the old cut-out bucket it never hangs off the screen or sits behind text.
    Desktop and 960: right column, beside the text. 640 and phones: its own space below the text.
    It scrolls in tilted 10deg to the right and ends straight; positions leave room for the tilt.
-   The squares sit beside its lower corner. */
+   The squares sit beside its lower corner.
+   Left: three stacked pixel-art cards (face, VLT, Hong Kong flag; 52px on the smallest phones so they clear the text); each fades on hover to a greyscale copy underneath.
+   The face card is placed explicitly: the copied layout centred it with a zero half-height, which pushed it
+   into the VLT card on desktop and off the screen edge on phones. */
+#s-story .el[data-e="hk-flag"], #s-story .el[data-e="hk-flag-hover"] { z-index: 23; }
+#s-story .el[data-e="hk-flag"] { z-index: 24; }
 @media screen and (min-width: 1200px) {
   #s-story .ab, #s-story .ab-fill { height: 776px; }
   #s-story .el[data-e="1712934023546"] { left: calc(50% - 600px + 830px); top: 254px; width: 320px; }
@@ -155,6 +160,8 @@
   #s-story .el[data-e="1712934299099"] { left: calc(50% - 600px + 740px); top: 630px; }
   #s-story .el[data-e="1712939619000"] { left: calc(50% - 600px + 784px); top: 718px; }
   #s-story .el[data-e="1712934291205"] { left: calc(50% - 600px + 696px); top: 718px; }
+  #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"] { left: calc(50% - 600px + 63px); top: 245px; }
+  #s-story .el[data-e="hk-flag"], #s-story .el[data-e="hk-flag-hover"] { left: calc(50% - 600px + 63px); top: 491px; width: 113px; }
 }
 @media screen and (min-width: 960px) and (max-width: 1199px) {
   #s-story .ab, #s-story .ab-fill { height: 750px; }
@@ -173,6 +180,8 @@
   #s-story .el[data-e="1712934299099"] { left: calc(50% - 480px + 668px); top: 618px; }
   #s-story .el[data-e="1712939619000"] { left: calc(50% - 480px + 712px); top: 706px; }
   #s-story .el[data-e="1712934291205"] { left: calc(50% - 480px + 624px); top: 706px; }
+  #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"] { left: calc(50% - 480px + 23px); top: 248px; }
+  #s-story .el[data-e="hk-flag"], #s-story .el[data-e="hk-flag-hover"] { left: calc(50% - 480px + 23px); top: 494px; width: 113px; }
 }
 @media screen and (min-width: 640px) and (max-width: 959px) {
   #s-story .ab, #s-story .ab-fill { height: 1003px; }
@@ -191,6 +200,8 @@
   #s-story .el[data-e="1712934299099"] { left: calc(50% - 320px + 213px); top: 903px; }
   #s-story .el[data-e="1712939619000"] { left: calc(50% - 320px + 242px); top: 965px; }
   #s-story .el[data-e="1712934291205"] { left: calc(50% - 320px + 183px); top: 965px; }
+  #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"] { left: calc(50% - 320px + 21px); top: 218px; }
+  #s-story .el[data-e="hk-flag"], #s-story .el[data-e="hk-flag-hover"] { left: calc(50% - 320px + 21px); top: 419px; width: 90px; }
 }
 @media screen and (min-width: 414px) and (max-width: 639px) {
   #s-story .ab, #s-story .ab-fill { height: 988px; }
@@ -209,6 +220,8 @@
   #s-story .el[data-e="1712934299099"] { left: calc(50% - 207px + 84px); top: 902px; }
   #s-story .el[data-e="1712939619000"] { left: calc(50% - 207px + 109px); top: 955px; }
   #s-story .el[data-e="1712934291205"] { left: calc(50% - 207px + 58px); top: 955px; }
+  #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"] { left: calc(50% - 207px + 16px); top: 170px; }
+  #s-story .el[data-e="hk-flag"], #s-story .el[data-e="hk-flag-hover"] { left: calc(50% - 207px + 16px); top: 322px; width: 70px; }
 }
 @media screen and (max-width: 413px) {
   #s-story .ab, #s-story .ab-fill { height: 1003px; }
@@ -227,4 +240,8 @@
   #s-story .el[data-e="1712934299099"] { left: calc(50% - 160px + 271px); top: 923px; }
   #s-story .el[data-e="1712939619000"] { left: calc(50% - 160px + 297px); top: 974px; }
   #s-story .el[data-e="1712934291205"] { left: calc(50% - 160px + 245px); top: 974px; }
+  #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"] { left: calc(50% - 160px + 15px); top: 152px; }
+  #s-story .el[data-e="hk-flag"], #s-story .el[data-e="hk-flag-hover"] { left: calc(50% - 160px + 15px); top: 266px; width: 52px; }
+  #s-story .el[data-e="1713893654918"], #s-story .el[data-e="1712933605026"], #s-story .el[data-e="1714550855286"], #s-story .el[data-e="1712933618674"] { width: 52px; }
+  #s-story .el[data-e="1714550855286"], #s-story .el[data-e="1712933618674"] { top: 209px; }
 }

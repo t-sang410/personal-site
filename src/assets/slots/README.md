@@ -20,10 +20,10 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `loader-mac-face` | 200 |
 | `menubar-logo` | 19 |
 | `menubar-menu-icon` | 20 |
+| `story-face` | done (pixel art, tools/draw_story_art.py; `story-face-hover` is the greyscale hover copy) |
+| `story-vlt` | done (VLT pixel art; `story-vlt-hover` is the greyscale hover copy) |
+| `story-hk-flag` | done (pixel art, tools/draw_story_art.py; `story-hk-flag-hover` is the greyscale hover copy) |
 | `story-bucket` | done (photo) |
-| `story-photo-cover` | 113 |
-| `story-photo-b` | 113 |
-| `story-photo-d` | 113 |
 | `window1-image-1` | 324 |
 | `window1-image-2` | 231 |
 | `window1-books` | 182 |
