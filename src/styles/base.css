@@ -107,7 +107,10 @@ a { color: inherit; }
 }
 .px-letter { position: relative; display: inline-block; }
 .px-letter .lt-b { position: absolute; left: 0; top: 0; font-family: var(--pixel); font-weight: 400; opacity: 0; -webkit-text-stroke: 0.045em currentColor; }
-.px-letter .lt-a, .px-letter .lt-b { animation: px-swap 2s steps(1) infinite; animation-delay: calc(var(--d) * 0.37s); }
+/* Every other letter flips once a second, all on the same tick, in two opposite groups:
+   A, T and G start pixelated; the A's in the middle of each word start plain. */
+.px-letter .lt-a, .px-letter .lt-b { animation: px-swap 2s steps(1) infinite; animation-delay: -1s; }
+.px-letter.px-plain-first .lt-a, .px-letter.px-plain-first .lt-b { animation-delay: 0s; }
 .px-letter .lt-b { animation-name: px-swap-b; }
 @keyframes px-swap { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes px-swap-b { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
