@@ -767,3 +767,34 @@
   #s-window2 .el[data-e="1712940491446"] { height: 590px; }
   #s-window2 .el[data-e="1713533860358"] { top: 657px; }
 }
+
+/* Menu bar: GitHub and Resume links replace the EN button (top right on desktop, top left on tablet/phones,
+   where the menu icon takes the right). Styled like the nav links: mono text, black/yellow on hover. */
+#s-menubar .el[data-e="menubar-links"] { z-index: 9; display: flex; gap: 6px; width: max-content; }
+#s-menubar .el[data-e="menubar-links"] .at {
+  display: flex; align-items: center; padding: 0 4px; height: 100%; white-space: nowrap; text-decoration: none;
+  color: #000; font: 400 14px/1.25 var(--mono); -webkit-text-stroke: 0.03em currentColor;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; }
+@media (hover) { #s-menubar .el[data-e="menubar-links"] .at:hover { background-color: #0e0e0e; color: #ffc239; } }
+#s-menubar .el[data-e="menubar-links"] .at:focus-visible { outline: 2px solid #82c3ff; outline-offset: 1px; }
+@media (min-width:1200px) { #s-menubar .el[data-e="menubar-links"] { top: 4px; height: 20px; left: calc(50% - 600px + 1136px); transform: translateX(-100%); } }
+@media (min-width:960px) and (max-width:1199px) { #s-menubar .el[data-e="menubar-links"] { top: 4px; height: 20px; left: calc(50% - 480px + 937px); transform: translateX(-100%); } }
+@media (min-width:640px) and (max-width:959px) { #s-menubar .el[data-e="menubar-links"] { top: 20px; height: 30px; left: calc(50% - 320px + 17px); } #s-menubar .el[data-e="menubar-links"] .at { font-size: 18px; } }
+@media (min-width:414px) and (max-width:639px) { #s-menubar .el[data-e="menubar-links"] { top: 15px; height: 30px; left: calc(50% - 207px + 11px); } #s-menubar .el[data-e="menubar-links"] .at { font-size: 17px; } }
+@media (max-width:413px) { #s-menubar .el[data-e="menubar-links"] { top: 15px; height: 30px; left: calc(50% - 160px + 11px); } #s-menubar .el[data-e="menubar-links"] .at { font-size: 16px; } }
+
+/* Menu bar at 960–1199px: the logo had no position of its own here and fell back to the desktop value (off-screen
+   at -56px). Put it at the left edge and move the nav links right by the same 44px gap they have on desktop. */
+@media (min-width:960px) and (max-width:1199px) {
+  #s-menubar .el[data-e="1712926922463"] { left: calc(50% - 480px + 24px); }
+  #s-menubar .el[data-e="1713725682299"] { left: calc(50% - 480px + 68px); }
+  #s-menubar .el[data-e="1713725891517"] { left: calc(50% - 480px + 141px); }
+  #s-menubar .el[data-e="1713725921359"] { left: calc(50% - 480px + 208px); }
+  #s-menubar .el[data-e="1713725941267"] { left: calc(50% - 480px + 289px); }
+  #s-menubar .el[data-e="1713725955516"] { left: calc(50% - 480px + 353px); }
+}
+/* Outward arrow after the menu bar's GitHub / Resume links (they open in a new tab). */
+#s-menubar .el[data-e="menubar-links"] .ext-arrow { width: 0.62em; height: 0.62em; margin-left: 0.3em; flex: none; transform: translateY(-0.12em); }
+/* Each menu bar link sits in its own box: a black outline that fills black (yellow text) on hover. */
+#s-menubar .el[data-e="menubar-links"] .at { box-sizing: border-box; border: 1px solid #000; padding: 0 6px; background-color: #fff; }
+@media (max-width:959px) { #s-menubar .el[data-e="menubar-links"] { gap: 8px; } #s-menubar .el[data-e="menubar-links"] .at { border-width: 2px; padding: 0 8px; } }
