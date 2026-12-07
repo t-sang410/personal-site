@@ -813,15 +813,13 @@
 #s-window2 .win-bar .at::after { display: none; }
 
 /* Tech stack: the hover-to-trace table (StackTable) sits right of the laptop on desktop and below it on
-   tablet/phones; the sub-header becomes its caption. The section's height follows the table. */
+   tablet/phones. The section's height follows the table. */
 #s-icons .el[data-e="stack-table"] { z-index: 13; }
 #s-icons .el[data-e="1714035509457"] { z-index: 13; }
 @media (min-width:1200px) {
-  #s-icons .el[data-e="1714035509457"] { top: 200px; left: calc(50% - 600px + 620px); width: 520px; }
   #s-icons .el[data-e="stack-table"] { top: 262px; left: calc(50% - 600px + 620px); width: 540px; }
 }
 @media (min-width:960px) and (max-width:1199px) {
-  #s-icons .el[data-e="1714035509457"] { top: 190px; left: calc(50% - 480px + 520px); width: 420px; }
   #s-icons .el[data-e="stack-table"] { top: 262px; left: calc(50% - 480px + 520px); width: 420px; }
 }
 @media (min-width:640px) and (max-width:959px) {
@@ -839,3 +837,39 @@
 @media (min-width:640px) and (max-width:959px) { #s-icons .ab, #s-icons .ab-fill { height: 1100px; } #s-icons .el[data-e="1714075265367"] { top: 1060px; } }
 @media (min-width:414px) and (max-width:639px) { #s-icons .ab, #s-icons .ab-fill { height: 1195px; } }
 @media (max-width:413px) { #s-icons .ab, #s-icons .ab-fill { height: 1385px; } }
+
+/* Tech stack: the sub-header is centred under TECH STACK again; the laptop sits ~37px below it (the table ~22px),
+   top-aligned with each other on desktop and stacked (laptop, then table) on tablet/phones. */
+@media (min-width:1200px) {
+  #s-icons .el[data-e="1714035509465"] { top: 280px; }
+  #s-icons .el[data-e="stack-table"] { top: 265px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-icons .el[data-e="1714035509465"] { top: 280px; }
+  #s-icons .el[data-e="stack-table"] { top: 265px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-icons .el[data-e="1714035509465"] { top: 230px; }
+  #s-icons .el[data-e="stack-table"] { top: 528px; }
+  #s-icons .ab, #s-icons .ab-fill { height: 1090px; } #s-icons .el[data-e="1714075265367"] { top: 1050px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-icons .el[data-e="1714035509465"] { top: 211px; }
+  #s-icons .el[data-e="stack-table"] { top: 429px; }
+  #s-icons .ab, #s-icons .ab-fill { height: 1105px; }
+}
+@media (max-width:413px) {
+  #s-icons .el[data-e="1714035509465"] { top: 201px; }
+  #s-icons .el[data-e="stack-table"] { top: 465px; }
+  #s-icons .ab, #s-icons .ab-fill { height: 1200px; }
+}
+
+/* Tech stack on desktop: the table moves up 10px and the laptop sits just above the table's middle. */
+@media (min-width:1200px) {
+  #s-icons .el[data-e="stack-table"] { top: 255px; }
+  #s-icons .el[data-e="1714035509465"] { top: 315px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-icons .el[data-e="stack-table"] { top: 255px; }
+  #s-icons .el[data-e="1714035509465"] { top: 386px; }
+}
