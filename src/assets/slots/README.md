@@ -36,18 +36,9 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `lucky-stack-aws` | done (AWS logo from Devicon 2.17.0, MIT; credit kept in the file) |
 | `lucky-photo-cover` | done (replaced by the demo video, public/media/picturethis-demo.mp4) |
 | `lucky-photo-c` | removed (it sat on top of the cover spot, which is now the video) |
-| `carpet-spray` | 86 |
-| `carpet-watch` | 70 |
-| `carpet-icon` | 123 |
-| `carpet-icon-4` | 86 |
-| `carpet-icon-5` | 110 |
-| `carpet-icon-eraser` | 90 |
-| `carpet-icon-sandwatch` | 66 |
-| `carpet-bomb` | 128 |
-| `carpet-carpet-left` | 377 |
-| `carpet-carpet-right` | 379 |
-| `carpet-hand-left` | 342 |
-| `carpet-hand-right` | 342 |
+| `carpet-pytorch` | done (Simple Icons, CC0, PyTorch orange). The tech stack's 8 falling slots now reuse logo files: Python, React, Claude, PyTorch, TypeScript, Next.js, FastAPI, AWS (replacing carpet-bomb, -icon, -icon-5, -icon-eraser, -spray, -icon-4, -watch, -icon-sandwatch) |
+| `carpet-carpet-left`, `carpet-carpet-right` | done (pixel-art red stage curtains, tools/draw_curtains.py; the right half is the left mirrored) |
+| `carpet-hand-left`, `carpet-hand-right` | done (pixel-art fists in a black sleeve, same skin tones as story-face, tools/draw_hands.py; right is the left mirrored) |
 | `icons-dogcow-blue` | 113 |
 | `icons-happy-mac-yellow` | 113 |
 | `icons-bomb-red` | 113 |
