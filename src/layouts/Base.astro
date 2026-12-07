@@ -4,9 +4,12 @@ import '../styles/layout.css';
 
 interface Props { title?: string; description?: string }
 const {
-  title = 'Adam Tsang',
-  description = 'Adam Tsang: software and AI.',
+  title = 'Adam Tsang · Full-stack developer',
+  description = 'UBC Computer Science student (AI option) building AI into apps and automation pipelines. Open to a 2027 co-op or internship.',
 } = Astro.props;
+// Link previews (LinkedIn, Slack, iMessage…) need absolute URLs, built from `site` in astro.config.mjs.
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og-image.png', Astro.site);
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -16,6 +19,17 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adam Tsang" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Adam Tsang's website: the name Adam Tsang in large pixel type over a blue desktop with pixel icons, a terminal window and a note reading Full-stack developer building AI into apps and automation pipelines, open to 2027 co-op." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/GeistMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
@@ -23,7 +37,7 @@ const {
     <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
   </head>
   <body>
-    <h1 class="sr-only">{title}</h1>
+    <h1 class="sr-only">Adam Tsang</h1>
     <slot />
     <script is:inline>
       // Each section is laid out at 1200 / 960 / 640 / 414 / 320 px wide.

@@ -1057,3 +1057,6 @@
 #s-menubar .menu-btn { display: block; width: 100%; height: 100%; color: #000; }
 #s-menubar .menu-btn svg { display: block; width: 100%; height: 100%; }
 #s-menubar .menu-btn:focus-visible { outline: 2px solid #82c3ff; outline-offset: 2px; }
+
+/* Contact footer: the Playwright logo's CC BY 4.0 credit sits on its own line under the design credit. */
+#s-legend .credit-line { display: block; margin-top: 0.35em; }
