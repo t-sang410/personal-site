@@ -811,3 +811,31 @@
 /* WrappedTs window has no title, so its title bar stripes run the full width instead of leaving a gap. */
 #s-window2 .win-bar .at::before { width: calc(100% - 4px); }
 #s-window2 .win-bar .at::after { display: none; }
+
+/* Tech stack: the hover-to-trace table (StackTable) sits right of the laptop on desktop and below it on
+   tablet/phones; the sub-header becomes its caption. The section's height follows the table. */
+#s-icons .el[data-e="stack-table"] { z-index: 13; }
+#s-icons .el[data-e="1714035509457"] { z-index: 13; }
+@media (min-width:1200px) {
+  #s-icons .el[data-e="1714035509457"] { top: 200px; left: calc(50% - 600px + 620px); width: 520px; }
+  #s-icons .el[data-e="stack-table"] { top: 262px; left: calc(50% - 600px + 620px); width: 540px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-icons .el[data-e="1714035509457"] { top: 190px; left: calc(50% - 480px + 520px); width: 420px; }
+  #s-icons .el[data-e="stack-table"] { top: 262px; left: calc(50% - 480px + 520px); width: 420px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-icons .el[data-e="stack-table"] { top: 540px; left: calc(50% - 320px + 20px); width: 600px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-icons .el[data-e="stack-table"] { top: 520px; left: calc(50% - 207px + 15px); width: 384px; }
+}
+@media (max-width:413px) {
+  #s-icons .el[data-e="stack-table"] { top: 650px; left: calc(50% - 160px + 10px); width: 300px; }
+}
+/* Section heights follow the table (the bottom pixel edge sits 40px above the end). */
+@media (min-width:1200px) { #s-icons .ab, #s-icons .ab-fill { height: 830px; } #s-icons .el[data-e="1714075265367"] { top: 790px; } }
+@media (min-width:960px) and (max-width:1199px) { #s-icons .ab, #s-icons .ab-fill { height: 915px; } #s-icons .el[data-e="1714075265367"] { top: 875px; } }
+@media (min-width:640px) and (max-width:959px) { #s-icons .ab, #s-icons .ab-fill { height: 1100px; } #s-icons .el[data-e="1714075265367"] { top: 1060px; } }
+@media (min-width:414px) and (max-width:639px) { #s-icons .ab, #s-icons .ab-fill { height: 1195px; } }
+@media (max-width:413px) { #s-icons .ab, #s-icons .ab-fill { height: 1385px; } }

@@ -1,0 +1,126 @@
+---
+// The tech stack as a retro window: each technology is a key; hovering, focusing or tapping one
+// shows where I've used it in the readout at the bottom. Edit the lists below to change it.
+// Keep every "where" line to things that are true and on my resume or the site.
+interface Tech { name: string; where: string }
+interface Group { title: string; items: Tech[] }
+const groups: Group[] = [
+  { title: 'Languages', items: [
+    { name: 'Python', where: 'Claude Job Search, the StarryCraze media pipeline, and the StressLab and WrappedTs backends' },
+    { name: 'TypeScript', where: 'PictureThis, WrappedTs and this website' },
+    { name: 'JavaScript', where: 'Claude Job Search’s Node.js resume tools and this website' },
+    { name: 'SQL', where: 'Claude Job Search, which stores 4,000+ postings in SQLite' },
+    { name: 'Java', where: 'UBC coursework' },
+    { name: 'C / C++', where: 'UBC coursework' },
+  ] },
+  { title: 'Frontend', items: [
+    { name: 'React', where: 'the StressLab dashboard and WrappedTs' },
+    { name: 'React Native', where: 'PictureThis, on iOS and Android with Expo' },
+    { name: 'Next.js', where: 'StressLab and WrappedTs' },
+    { name: 'Tailwind CSS', where: 'the StressLab dashboard' },
+    { name: 'React Native Skia', where: 'the PictureThis photo editor' },
+    { name: 'D3.js', where: 'the WrappedTs squad network graph' },
+    { name: 'Anime.js', where: 'the WrappedTs slide animations' },
+    { name: 'Recharts', where: 'StressLab equity curves and WrappedTs charts' },
+    { name: 'Astro', where: 'this website' },
+  ] },
+  { title: 'Backend & Data', items: [
+    { name: 'FastAPI', where: 'the StressLab backtesting service and the WrappedTs chat analysis' },
+    { name: 'SQLite', where: 'Claude Job Search' },
+    { name: 'Playwright', where: 'Claude Job Search, to scrape job boards' },
+    { name: 'pytest', where: 'Claude Job Search, with 248 tests' },
+    { name: 'FFmpeg', where: 'the StarryCraze media pipeline' },
+    { name: 'JWT + Argon2', where: 'StressLab sign-in' },
+  ] },
+  { title: 'AI & ML', items: [
+    { name: 'Claude Code', where: 'Claude Job Search, where it makes the apply-or-skip calls, and building this website' },
+    { name: 'Claude API', where: 'the StarryCraze media pipeline' },
+    { name: 'PyTorch', where: 'StressLab, where I trained an LSTM that predicts strategy failure' },
+    { name: 'scikit-learn', where: 'StressLab, for an Isolation Forest variant' },
+    { name: 'AWS Bedrock', where: 'PictureThis (Llama 3.2 Vision, then Amazon Nova Lite)' },
+    { name: 'Gemini API', where: 'the StarryCraze pipeline, as the fallback when Claude is down' },
+    { name: 'whisper.cpp', where: 'the StarryCraze pipeline, to catch glitched narration' },
+  ] },
+  { title: 'Infra & Tools', items: [
+    { name: 'Git', where: 'every project' },
+    { name: 'Linux / systemd', where: 'the StarryCraze pipeline, running 24/7' },
+    { name: 'Google Cloud', where: 'the StarryCraze pipeline, on a Compute Engine VM' },
+  ] },
+];
+const idle = 'Hover over a technology to see where I’ve used it.';
+const idleTouch = 'Tap a technology to see where I’ve used it.';
+---
+<div class="stk" data-stk data-idle={idle} data-idle-touch={idleTouch}>
+  <div class="stk-bar" aria-hidden="true"><span class="stk-close"></span><span class="stk-title">tech_stack</span></div>
+  <div class="stk-body">
+    {groups.map((g, i) => (
+      <section class="stk-row" aria-labelledby={`stk-g${i}`}>
+        <h3 class="stk-head" id={`stk-g${i}`}><span class="stk-num">{String(i + 1).padStart(2, '0')}</span>{g.title}</h3>
+        <ul class="stk-keys">
+          {g.items.map((t) => (
+            <li><button type="button" class="stk-key" data-where={t.where} aria-describedby="stk-readout">{t.name}</button></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <p class="stk-readout" id="stk-readout" aria-live="polite"><span class="stk-arrow" aria-hidden="true">↳</span> <span class="stk-text">{idle}</span></p>
+</div>
+
+<style is:global>
+  .stk { background: #fff; border: 1px solid #000; box-shadow: 4px 4px 0 #000; font-family: var(--mono); color: #000; }
+  .stk-bar { position: relative; height: 22px; border-bottom: 1px solid #000; display: flex; align-items: center; justify-content: center; }
+  .stk-bar::before { content: ''; position: absolute; inset: 5px 4px; background: repeating-linear-gradient(#000 0 1px, transparent 1px 2px); }
+  .stk-close { position: absolute; left: 12px; top: 50%; width: 11px; height: 11px; transform: translateY(-50%); background: #fff; border: 1px solid #000; box-shadow: 0 0 0 4px #fff; z-index: 1; }
+  .stk-title { position: relative; z-index: 1; padding: 0 8px; background: #fff; font-size: 12px; -webkit-text-stroke: 0.03em currentColor; }
+  .stk-row { padding: 10px 14px 12px; border-bottom: 1px solid #000; }
+  .stk-head { margin: 0 0 8px; font: 600 13px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+  .stk-num { display: inline-block; margin-right: 10px; padding: 1px 4px; background: #ffd985; font-weight: 500; }
+  .stk-keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .stk-key {
+    padding: 3px 8px; border: 1px solid #000; background: #fff; color: #000; cursor: default;
+    font: 500 12.5px/1.3 var(--mono); letter-spacing: -0.3px; white-space: nowrap;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  }
+  .stk-key:hover, .stk-key[aria-pressed='true'] { background: #0e0e0e; color: #ffc239; }
+  .stk-key:focus-visible { outline: 2px solid #82c3ff; outline-offset: 2px; }
+  .stk-readout {
+    margin: 0; padding: 10px 14px; min-height: 2.6em; background: #f4f0cb; border-top: 1px dashed #000; margin-top: -1px;
+    font: 500 12.5px/1.35 var(--mono); letter-spacing: -0.3px;
+  }
+  .stk-readout b { font-weight: 700; background: #ffd985; padding: 0 3px; }
+  .stk-arrow { color: #000; }
+  /* the sub-header says "Tap" instead of "Hover over" on touch screens */
+  .hint-tap { display: none; }
+  @media (hover: none) { .hint-hover { display: none; } .hint-tap { display: inline; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stk]').forEach((box) => {
+    const text = box.querySelector<HTMLElement>('.stk-text')!;
+    const touch = matchMedia('(hover: none)').matches;
+    const idle = (touch ? box.dataset.idleTouch : box.dataset.idle) || '';
+    let pinned: HTMLButtonElement | null = null;
+    const show = (key: HTMLButtonElement | null) => {
+      if (!key) { text.textContent = idle; return; }
+      const b = document.createElement('b');
+      b.textContent = key.textContent || '';
+      text.replaceChildren(b, ` → ${key.dataset.where}`);
+    };
+    show(null);
+    box.querySelectorAll<HTMLButtonElement>('.stk-key').forEach((key) => {
+      key.setAttribute('aria-pressed', 'false');
+      key.addEventListener('mouseenter', () => show(key));
+      key.addEventListener('mouseleave', () => show(pinned));
+      key.addEventListener('focus', () => show(key));
+      key.addEventListener('blur', () => show(pinned));
+      key.addEventListener('click', () => {
+        // a tap or click keeps it showing until another one is chosen (or the same one again)
+        pinned?.setAttribute('aria-pressed', 'false');
+        pinned = pinned === key ? null : key;
+        pinned?.setAttribute('aria-pressed', 'true');
+        show(pinned ?? key);
+      });
+    });
+  });
+</script>

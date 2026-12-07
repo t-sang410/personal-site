@@ -39,11 +39,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `carpet-pytorch` | done (Simple Icons, CC0, PyTorch orange). The tech stack's 8 falling slots now reuse logo files: Python, React, Claude, PyTorch, TypeScript, Next.js, FastAPI, AWS (replacing carpet-bomb, -icon, -icon-5, -icon-eraser, -spray, -icon-4, -watch, -icon-sandwatch) |
 | `carpet-carpet-left`, `carpet-carpet-right` | done (pixel-art red stage curtains, tools/draw_curtains.py; the right half is the left mirrored) |
 | `carpet-hand-left`, `carpet-hand-right` | done (pixel-art fists in a black sleeve, same skin tones as story-face, tools/draw_hands.py; right is the left mirrored) |
-| `icons-dogcow-blue` | 113 |
-| `icons-happy-mac-yellow` | 113 |
-| `icons-bomb-red` | 113 |
-| `icons-safe-green` | 113 |
-| `icons-trash-orange` | 113 |
+| `icons-dogcow-blue`, `-happy-mac-yellow`, `-bomb-red`, `-safe-green`, `-trash-orange` | removed (replaced by the tech stack table, src/components/StackTable.astro) |
 | `icons-macintosh-comp` | done (pixel-art laptop with code on screen, tools/draw_laptop.py; the tech stack logos fall into it) |
 | `icons-hello-png-1` | removed (it was the old Mac's screen; the laptop draws its own) |
 | `window2-image-1` | done (replaced by the demo video, public/media/wrappedts-demo.mp4) |
