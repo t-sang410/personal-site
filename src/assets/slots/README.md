@@ -48,10 +48,8 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `legend-photo-01`..`13` | done (gallery photos, resized to 900px with all metadata stripped; laid out by tools/gallery_layout.py, which also sets each photo's place on the note. They replaced legend-general-magic, -solitaire, -facebook, -macpaint, -windows, -wired, -fossil, -pinterest, -calculator, -screen-gif, -next-computer-3, -aiga-4, -aiga-gif) |
 | `legend-image-1` | done (the yellow note SVG from the reference site, static.tildacdn.com …/_.svg; holds the places list) |
 | `legend-return-icon` | 66 |
-| `legend-social02` | 34 |
-| `legend-social03` | 34 |
-| `legend-social01` | 34 |
-| `legend-image-2` | 252 |
+| `legend-social01`, `-02`, `-03` | removed (the Contact window links are in src/components/ContactCard.astro) |
+| `legend-image-2` | removed (replaced by the contact card) |
 | `sources-image-1` | 366 |
 | `mobmenu-logo` | 80 |
 | `mobmenu-social01` | 25 |

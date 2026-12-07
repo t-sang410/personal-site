@@ -1,0 +1,75 @@
+---
+// Contact links for the Contact window: email with a copy button, LinkedIn, GitHub, and the resume
+// (view in a new tab, or download). Styled like the tech stack table's keys.
+const email = 'adamtsang410@gmail.com';
+const resume = '/Adam_Tsang_Resume.pdf';
+const arrow = '<svg class="cc-arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
+const newTab = '<span class="sr-only"> (opens in a new tab)</span>';
+---
+<div class="cc" data-cc>
+  <div class="cc-row">
+    <h3 class="cc-head"><span class="cc-num">01</span>Email</h3>
+    <div class="cc-keys">
+      <a class="cc-key cc-email" href={`mailto:${email}`}>{email}</a>
+      <button type="button" class="cc-key cc-copy" data-copy={email} aria-label="Copy email address">Copy</button>
+    </div>
+  </div>
+  <div class="cc-row">
+    <h3 class="cc-head"><span class="cc-num">02</span>Profiles</h3>
+    <div class="cc-keys">
+      <a class="cc-key" href="https://www.linkedin.com/in/adam-tsang-dev" target="_blank" rel="noopener">LinkedIn<Fragment set:html={arrow + newTab} /></a>
+      <a class="cc-key" href="https://github.com/t-sang410" target="_blank" rel="noopener">GitHub<Fragment set:html={arrow + newTab} /></a>
+    </div>
+  </div>
+  <div class="cc-row">
+    <h3 class="cc-head"><span class="cc-num">03</span>Resume</h3>
+    <div class="cc-keys">
+      <a class="cc-key" href={resume} target="_blank" rel="noopener">View resume<Fragment set:html={arrow + newTab} /></a>
+      <a class="cc-key" href={resume} download="Adam_Tsang_Resume.pdf">Download<Fragment set:html={arrow.replace('cc-arrow', 'cc-arrow cc-arrow--down')} /></a>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-cc-status></p>
+</div>
+
+<style is:global>
+  .cc { font-family: var(--mono); color: #000; display: flex; flex-direction: column; gap: 14px; }
+  .cc-head { margin: 0 0 7px; font: 600 13px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+  .cc-num { display: inline-block; margin-right: 10px; padding: 1px 4px; background: #ffd985; font-weight: 500; }
+  .cc-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cc-key {
+    display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid #000; background: #fff; color: #000;
+    font: 500 12.5px/1.3 var(--mono); letter-spacing: -0.3px; white-space: nowrap; text-decoration: none; cursor: pointer;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  }
+  .cc-key:hover, .cc-copy.copied { background: #0e0e0e; color: #ffc239; }
+  .cc-key:focus-visible { outline: 2px solid #82c3ff; outline-offset: 2px; }
+  .cc-copy { min-width: 7ch; justify-content: center; }
+  .cc-arrow { width: 0.62em; height: 0.62em; margin-left: 0.4em; flex: none; }
+  .cc-arrow--down { transform: rotate(135deg); }
+  @media (prefers-reduced-motion: reduce) { .cc-key { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cc]').forEach((card) => {
+    const status = card.querySelector<HTMLElement>('[data-cc-status]')!;
+    card.querySelectorAll<HTMLButtonElement>('.cc-copy').forEach((btn) => {
+      let timer = 0;
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy || '';
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {
+          // older browsers, or no clipboard permission: copy through a hidden text field
+          const field = Object.assign(document.createElement('textarea'), { value: text });
+          field.style.cssText = 'position:fixed;opacity:0';
+          document.body.append(field); field.select();
+          ok = document.execCommand('copy'); field.remove();
+        }
+        btn.textContent = ok ? 'Copied!' : 'Copy failed';
+        btn.classList.toggle('copied', ok);
+        status.textContent = ok ? 'Email address copied' : '';
+        clearTimeout(timer);
+        timer = window.setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); status.textContent = ''; }, 1800);
+      });
+    });
+  });
+</script>

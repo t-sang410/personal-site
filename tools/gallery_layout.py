@@ -57,9 +57,11 @@ GRIDS = {
 }
 MEDIA = {'960': '(min-width:960px) and (max-width:1199px)', '640': '(min-width:640px) and (max-width:959px)',
          '414': '(min-width:414px) and (max-width:639px)', '320': '(max-width:413px)'}
-WINDOW = ['1714226215668', '1714226215671', '1714226215677', '1714226215680', '1714226215683', '1714226215685',
-          '1714226215688', '1714226215691', '1714226215694', '1714226215696', '1714226215699', '1714226215702',
-          '1714226215704', '1714226215706', '1714477410613', '1714982780189']
+WINDOW = ['1714226215668', '1714226215671', '1714226215685', 'contact-card', '1714226215691', '1714226215694',
+          '1714226215696', '1714226215699', '1714226215704', '1714982780189']
+# On phones the Contact window is taller than the reference's (the contact card sits under the text), and its body
+# is anchored to the section bottom, so the section grows by this much more. Its height is set in layout.css.
+CONTACT_EXTRA = {'414': 134, '320': 124}
 BODY = '1714226215668'
 
 
@@ -107,7 +109,7 @@ def build():
             cols[c] += height(colw, r, g['bar']) + g['gap']
         push = round(max(cols) - g['gap'] + 50 - g['win'])
         rules.append(f'#s-legend .gal-photo {{ --bar: {g["bar"]}px; }}')
-        rules.append(f'#s-legend .ab, #s-legend .ab-fill {{ height: {g["sec"] + push}px; }}')
+        rules.append(f'#s-legend .ab, #s-legend .ab-fill {{ height: {g["sec"] + push + CONTACT_EXTRA.get(key, 0)}px; }}')
         rules.append(f'#s-legend .el[data-e="1713452933035"] {{ height: {g["blue"] + push}px; }}')
         moved = [e for e in WINDOW if not (g['body_bottom'] and e == BODY)]
         rules.append(', '.join(f'#s-legend .el[data-e="{e}"]' for e in moved) + f' {{ translate: 0 {push}px; }}')

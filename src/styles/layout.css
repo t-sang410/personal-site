@@ -914,7 +914,7 @@
   #s-legend .el[data-e="gal-12"] { left: calc(50% - 600px + 22px); top: 450px; width: 240px; z-index: 50; }
   #s-legend .el[data-e="gal-13"] { left: calc(50% - 600px + 978px); top: 621px; width: 205px; z-index: 48; }
   #s-legend .ab, #s-legend .ab-fill { height: 1952px; }
-  #s-legend .el[data-e="1714226215668"], #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215677"], #s-legend .el[data-e="1714226215680"], #s-legend .el[data-e="1714226215683"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="1714226215688"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215702"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714226215706"], #s-legend .el[data-e="1714477410613"], #s-legend .el[data-e="1714982780189"] { translate: 0 150px; }
+  #s-legend .el[data-e="1714226215668"], #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="contact-card"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714982780189"] { translate: 0 150px; }
 }
 @media (min-width:960px) and (max-width:1199px) {
   #s-legend .el[data-e="gal-1"] { left: calc(50% - 480px + 40px); top: 554px; width: 205px; z-index: 41; }
@@ -933,7 +933,7 @@
   #s-legend .gal-photo { --bar: 16px; }
   #s-legend .ab, #s-legend .ab-fill { height: 1820px; }
   #s-legend .el[data-e="1713452933035"] { height: 1820px; }
-  #s-legend .el[data-e="1714226215668"], #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215677"], #s-legend .el[data-e="1714226215680"], #s-legend .el[data-e="1714226215683"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="1714226215688"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215702"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714226215706"], #s-legend .el[data-e="1714477410613"], #s-legend .el[data-e="1714982780189"] { translate: 0 498px; }
+  #s-legend .el[data-e="1714226215668"], #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="contact-card"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714982780189"] { translate: 0 498px; }
 }
 @media (min-width:640px) and (max-width:959px) {
   #s-legend .el[data-e="gal-1"] { left: calc(50% - 320px + 24px); top: 528px; width: 187px; z-index: 41; }
@@ -952,7 +952,7 @@
   #s-legend .gal-photo { --bar: 14px; }
   #s-legend .ab, #s-legend .ab-fill { height: 1893px; }
   #s-legend .el[data-e="1713452933035"] { height: 1894px; }
-  #s-legend .el[data-e="1714226215668"], #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215677"], #s-legend .el[data-e="1714226215680"], #s-legend .el[data-e="1714226215683"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="1714226215688"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215702"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714226215706"], #s-legend .el[data-e="1714477410613"], #s-legend .el[data-e="1714982780189"] { translate: 0 763px; }
+  #s-legend .el[data-e="1714226215668"], #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="contact-card"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714982780189"] { translate: 0 763px; }
 }
 @media (min-width:414px) and (max-width:639px) {
   #s-legend .el[data-e="gal-1"] { left: calc(50% - 207px + 16px); top: 612px; width: 184px; z-index: 41; }
@@ -969,9 +969,9 @@
   #s-legend .el[data-e="gal-12"] { left: calc(50% - 207px + 214px); top: 1657px; width: 184px; z-index: 41; }
   #s-legend .el[data-e="gal-13"] { left: calc(50% - 207px + 16px); top: 1824px; width: 184px; z-index: 41; }
   #s-legend .gal-photo { --bar: 14px; }
-  #s-legend .ab, #s-legend .ab-fill { height: 2463px; }
+  #s-legend .ab, #s-legend .ab-fill { height: 2597px; }
   #s-legend .el[data-e="1713452933035"] { height: 2028px; }
-  #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215677"], #s-legend .el[data-e="1714226215680"], #s-legend .el[data-e="1714226215683"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="1714226215688"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215702"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714226215706"], #s-legend .el[data-e="1714477410613"], #s-legend .el[data-e="1714982780189"] { translate: 0 1060px; }
+  #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="contact-card"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714982780189"] { translate: 0 1060px; }
 }
 @media (max-width:413px) {
   #s-legend .el[data-e="gal-1"] { left: calc(50% - 160px + 12px); top: 638px; width: 143px; z-index: 41; }
@@ -988,9 +988,9 @@
   #s-legend .el[data-e="gal-12"] { left: calc(50% - 160px + 165px); top: 1452px; width: 143px; z-index: 41; }
   #s-legend .el[data-e="gal-13"] { left: calc(50% - 160px + 12px); top: 1582px; width: 143px; z-index: 41; }
   #s-legend .gal-photo { --bar: 12px; }
-  #s-legend .ab, #s-legend .ab-fill { height: 2191px; }
+  #s-legend .ab, #s-legend .ab-fill { height: 2315px; }
   #s-legend .el[data-e="1713452933035"] { height: 1754px; }
-  #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215677"], #s-legend .el[data-e="1714226215680"], #s-legend .el[data-e="1714226215683"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="1714226215688"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215702"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714226215706"], #s-legend .el[data-e="1714477410613"], #s-legend .el[data-e="1714982780189"] { translate: 0 761px; }
+  #s-legend .el[data-e="1714226215671"], #s-legend .el[data-e="1714226215685"], #s-legend .el[data-e="contact-card"], #s-legend .el[data-e="1714226215691"], #s-legend .el[data-e="1714226215694"], #s-legend .el[data-e="1714226215696"], #s-legend .el[data-e="1714226215699"], #s-legend .el[data-e="1714226215704"], #s-legend .el[data-e="1714982780189"] { translate: 0 761px; }
 }
 /* gallery-photos:end */
 
@@ -1010,3 +1010,46 @@
 .place { transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out; }
 .place.on { background: #0e0e0e; color: #ffc239; box-shadow: 0 0 0 2px #0e0e0e; }
 @media (prefers-reduced-motion: reduce) { .gal-photo .at, .place { transition: none; } }
+
+/* Contact window: the title is "Contact" now, so the gap between the title bar's stripes is narrower. */
+#s-legend .win-bar .at::before, #s-legend .win-bar .at::after { width: calc(50% - 44px); }
+
+/* Contact window: the contact card (src/components/ContactCard.astro) on the right, or under the text on phones.
+   Positions are the window body's corner plus an offset; on phones the window is taller (see CONTACT_EXTRA
+   in tools/gallery_layout.py, which grows the section by the same amount). */
+#s-legend .el[data-e="contact-card"] { z-index: 40; }
+@media (min-width:1200px) {
+  #s-legend .el[data-e="1714226215691"] { left: calc(50% - 600px + 156px); top: 1619px; width: 300px; }
+  #s-legend .el[data-e="1714226215704"] { left: calc(50% - 600px + 156px); top: 1669px; width: 380px; }
+  #s-legend .el[data-e="contact-card"] { left: calc(50% - 600px + 704px); top: 1433px; width: 380px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-legend .el[data-e="1714226215691"] { left: calc(50% - 480px + 104px); top: 1129px; width: 300px; }
+  #s-legend .el[data-e="1714226215704"] { left: calc(50% - 480px + 104px); top: 1179px; width: 330px; }
+  #s-legend .el[data-e="contact-card"] { left: calc(50% - 480px + 564px); top: 957px; width: 345px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-legend .el[data-e="1714226215691"] { left: calc(50% - 320px + 20px); top: 961px; width: 260px; }
+  #s-legend .el[data-e="1714226215704"] { left: calc(50% - 320px + 20px); top: 1011px; width: 260px; }
+  #s-legend .el[data-e="contact-card"] { left: calc(50% - 320px + 360px); top: 828px; width: 280px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-legend .el[data-e="1714226215694"] { left: calc(50% - 207px + 15px); top: 1017px; width: 380px; }
+  #s-legend .el[data-e="1714226215696"] { left: calc(50% - 207px + 15px); top: 1057px; }
+  #s-legend .el[data-e="1714226215699"] { left: calc(50% - 207px + 111px); top: 1094px; }
+  #s-legend .el[data-e="contact-card"] { left: calc(50% - 207px + 15px); top: 1152px; width: 384px; }
+  #s-legend .el[data-e="1714226215691"] { left: calc(50% - 207px + 15px); top: 1352px; width: 380px; }
+  #s-legend .el[data-e="1714226215704"] { left: calc(50% - 207px + 15px); top: 1397px; width: 380px; }
+  #s-legend .el[data-e="1714226215671"] { left: calc(50% - 207px + 182px); top: 1457px; }
+  #s-legend .el[data-e="1714226215668"] { height: 560px; }
+}
+@media (max-width:413px) {
+  #s-legend .el[data-e="1714226215694"] { left: calc(50% - 160px + 15px); top: 1044px; width: 290px; }
+  #s-legend .el[data-e="1714226215696"] { left: calc(50% - 160px + 15px); top: 1084px; }
+  #s-legend .el[data-e="1714226215699"] { left: calc(50% - 160px + 91px); top: 1116px; }
+  #s-legend .el[data-e="contact-card"] { left: calc(50% - 160px + 15px); top: 1169px; width: 290px; }
+  #s-legend .el[data-e="1714226215691"] { left: calc(50% - 160px + 15px); top: 1364px; width: 290px; }
+  #s-legend .el[data-e="1714226215704"] { left: calc(50% - 160px + 15px); top: 1409px; width: 290px; }
+  #s-legend .el[data-e="1714226215671"] { left: calc(50% - 160px + 135px); top: 1474px; }
+  #s-legend .el[data-e="1714226215668"] { height: 550px; }
+}
