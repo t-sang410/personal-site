@@ -611,3 +611,159 @@
   #s-lucky .el[data-e="p2-github"] { top: 751px; }
   #s-lucky .ab, #s-lucky .ab-fill { height: 806px; }
 }
+
+/* WrappedTs (window2): the copied layout left these two paragraphs without a 320 left value (they sat at -32px). */
+@media (max-width:413px) {
+  #s-window2 .el[data-e="1712939810843"] { left: calc(50% - 160px + 15px); }
+  #s-window2 .el[data-e="1712941323844"] { left: calc(50% - 160px + 15px); }
+}
+
+/* WrappedTs header: three blocks, "WRAPPED" (1712939810835), "FOR" (w2-for) and "YOUR GROUP CHAT" (1714063562749).
+   Desktop reads "WRAPPED" / "FOR YOUR GROUP CHAT"; tablet and phones read "WRAPPED FOR" / "YOUR GROUP CHAT" so line 2 fits. */
+#s-window2 .el[data-e="1712939810835"], #s-window2 .el[data-e="w2-for"], #s-window2 .el[data-e="1714063562749"] { width: max-content; z-index: 9; }
+#s-window2 .el[data-e="1712939810835"] .at, #s-window2 .el[data-e="w2-for"] .at, #s-window2 .el[data-e="1714063562749"] .at {
+  color: #000; font-family: var(--mono); line-height: 1; font-weight: 600; letter-spacing: -1px; text-transform: uppercase; white-space: nowrap; }
+@media (min-width:1200px) {
+  #s-window2 .el[data-e="1712939810835"] .at, #s-window2 .el[data-e="w2-for"] .at, #s-window2 .el[data-e="1714063562749"] .at { font-size: 70px; }
+  #s-window2 .el[data-e="1712939810835"] { top: 87px; left: calc(50% - 600px + 247px); }
+  #s-window2 .el[data-e="w2-for"] { top: 155px; left: calc(50% - 600px + 330px); }
+  #s-window2 .el[data-e="1714063562749"] { top: 155px; left: calc(50% - 600px + 494px); }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-window2 .el[data-e="1712939810835"] .at, #s-window2 .el[data-e="w2-for"] .at, #s-window2 .el[data-e="1714063562749"] .at { font-size: 62px; }
+  #s-window2 .el[data-e="1712939810835"] { top: 85px; left: calc(50% - 480px + 178px); }
+  #s-window2 .el[data-e="w2-for"] { top: 155px; left: calc(50% - 480px + 220px); }
+  #s-window2 .el[data-e="1714063562749"] { top: 155px; left: calc(50% - 480px + 365px); }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-window2 .el[data-e="1712939810835"] .at, #s-window2 .el[data-e="w2-for"] .at, #s-window2 .el[data-e="1714063562749"] .at { font-size: 62px; }
+  #s-window2 .el[data-e="1712939810835"] { top: 77px; left: calc(50% - 320px + 20px); }
+  #s-window2 .el[data-e="w2-for"] { top: 77px; left: calc(50% - 320px + 309px); }
+  #s-window2 .el[data-e="1714063562749"] { top: 139px; left: calc(50% - 320px + 60px); }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-window2 .el[data-e="1712939810835"] .at, #s-window2 .el[data-e="w2-for"] .at, #s-window2 .el[data-e="1714063562749"] .at { font-size: 42px; }
+  #s-window2 .el[data-e="1712939810835"] { top: 67px; left: calc(50% - 207px + 15px); }
+  #s-window2 .el[data-e="w2-for"] { top: 67px; left: calc(50% - 207px + 208px); }
+  #s-window2 .el[data-e="1714063562749"] { top: 113px; left: calc(50% - 207px + 25px); }
+}
+@media (max-width:413px) {
+  #s-window2 .el[data-e="1712939810835"] .at, #s-window2 .el[data-e="w2-for"] .at, #s-window2 .el[data-e="1714063562749"] .at { font-size: 32px; }
+  #s-window2 .el[data-e="1712939810835"] { top: 64px; left: calc(50% - 160px + 14px); }
+  #s-window2 .el[data-e="w2-for"] { top: 64px; left: calc(50% - 160px + 159px); }
+  #s-window2 .el[data-e="1714063562749"] { top: 100px; left: calc(50% - 160px + 20px); }
+}
+
+/* WrappedTs layout: the book, its command icon and the falling pieces are gone; the demo video (in the old
+   window2-image-1 slot) sits on the left with the text to its right, and the section is much shorter.
+   Window body = section - 102px (100 on tablet/phones); the pixel edge sits 40px (33px) above the section's end. */
+#s-window2 .el[data-e="1714063781276"] { pointer-events: auto; z-index: 10; }
+#s-window2 .el[data-e="1714063781276"] .at { height: auto; }
+@media (min-width:1200px) {
+  #s-window2 .el[data-e="1714063781276"] { top: 270px; left: calc(50% - 600px + 95px); width: 480px; }
+  #s-window2 .el[data-e="1712939810843"] { top: 270px; left: calc(50% - 600px + 610px); width: 300px; }
+  #s-window2 .el[data-e="1712939810839"] { top: 309px; left: calc(50% - 600px + 610px); width: 420px; }
+  #s-window2 .el[data-e="1712941323844"] { top: 364px; left: calc(50% - 600px + 690px); width: 230px; }
+  #s-window2 .el[data-e="1712941401539"] { top: 419px; left: calc(50% - 600px + 690px); width: 230px; }
+  #s-window2 .el[data-e="1714063817948"] { top: 364px; left: calc(50% - 600px + 940px); }
+  #s-window2 .el[data-e="1714063838718"] { top: 364px; left: calc(50% - 600px + 1063px); }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 682px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 580px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 642px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-window2 .el[data-e="1714063781276"] { top: 255px; left: calc(50% - 480px + 50px); width: 400px; }
+  #s-window2 .el[data-e="1712939810843"] { top: 255px; left: calc(50% - 480px + 475px); width: 270px; }
+  #s-window2 .el[data-e="1712939810839"] { top: 294px; left: calc(50% - 480px + 475px); width: 400px; }
+  #s-window2 .el[data-e="1712941323844"] { top: 349px; left: calc(50% - 480px + 530px); width: 200px; }
+  #s-window2 .el[data-e="1712941401539"] { top: 419px; left: calc(50% - 480px + 530px); width: 200px; }
+  #s-window2 .el[data-e="1714063817948"] { top: 349px; left: calc(50% - 480px + 745px); }
+  #s-window2 .el[data-e="1714063838718"] { top: 349px; left: calc(50% - 480px + 868px); }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 642px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 540px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 609px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-window2 .el[data-e="1714063781276"] { top: 235px; left: calc(50% - 320px + 20px); width: 300px; }
+  #s-window2 .el[data-e="1712939810843"] { top: 235px; left: calc(50% - 320px + 340px); width: 280px; }
+  #s-window2 .el[data-e="1712939810839"] { top: 290px; left: calc(50% - 320px + 340px); width: 280px; }
+  #s-window2 .el[data-e="1712941323844"] { top: 357px; left: calc(50% - 320px + 340px); width: 280px; }
+  #s-window2 .el[data-e="1712941401539"] { top: 412px; left: calc(50% - 320px + 340px); width: 280px; }
+  #s-window2 .el[data-e="1714063817948"] { top: 420px; left: calc(50% - 320px + 20px); }
+  #s-window2 .el[data-e="1714063838718"] { top: 420px; left: calc(50% - 320px + 120px); }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 652px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 552px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 619px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-window2 .el[data-e="1714063781276"] { top: 419px; left: calc(50% - 207px + 15px); width: 250px; }
+  #s-window2 .el[data-e="1714063817948"] { top: 419px; left: calc(50% - 207px + 279px); }
+  #s-window2 .el[data-e="1714063838718"] { top: 419px; left: calc(50% - 207px + 365px); }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 700px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 600px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 667px; }
+}
+@media (max-width:413px) {
+  #s-window2 .el[data-e="1714063781276"] { top: 414px; left: calc(50% - 160px + 15px); width: 175px; }
+  #s-window2 .el[data-e="1714063817948"] { top: 414px; left: calc(50% - 160px + 198px); }
+  #s-window2 .el[data-e="1714063838718"] { top: 414px; left: calc(50% - 160px + 275px); }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 652px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 552px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 619px; }
+}
+
+/* WrappedTs tech stack: Next.js, FastAPI, D3.js, Anime.js in a 2x2 grid where window2-image-2 and -3 were (Simple Icons, CC0). */
+#s-window2 .el[data-e^="w2-stack-"] { z-index: 11; pointer-events: none; }
+@media (min-width:1200px) {
+  #s-window2 .el[data-e="w2-stack-1"] { left: calc(50% - 600px + 970px); top: 378px; width: 50px; }
+  #s-window2 .el[data-e="w2-stack-2"] { left: calc(50% - 600px + 1032px); top: 378px; width: 50px; }
+  #s-window2 .el[data-e="w2-stack-3"] { left: calc(50% - 600px + 970px); top: 440px; width: 50px; }
+  #s-window2 .el[data-e="w2-stack-4"] { left: calc(50% - 600px + 1032px); top: 440px; width: 50px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-window2 .el[data-e="w2-stack-1"] { left: calc(50% - 480px + 775px); top: 363px; width: 50px; }
+  #s-window2 .el[data-e="w2-stack-2"] { left: calc(50% - 480px + 837px); top: 363px; width: 50px; }
+  #s-window2 .el[data-e="w2-stack-3"] { left: calc(50% - 480px + 775px); top: 425px; width: 50px; }
+  #s-window2 .el[data-e="w2-stack-4"] { left: calc(50% - 480px + 837px); top: 425px; width: 50px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-window2 .el[data-e="w2-stack-1"] { left: calc(50% - 320px + 20px); top: 420px; width: 42px; }
+  #s-window2 .el[data-e="w2-stack-2"] { left: calc(50% - 320px + 72px); top: 420px; width: 42px; }
+  #s-window2 .el[data-e="w2-stack-3"] { left: calc(50% - 320px + 20px); top: 472px; width: 42px; }
+  #s-window2 .el[data-e="w2-stack-4"] { left: calc(50% - 320px + 72px); top: 472px; width: 42px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-window2 .el[data-e="w2-stack-1"] { left: calc(50% - 207px + 297px); top: 419px; width: 38px; }
+  #s-window2 .el[data-e="w2-stack-2"] { left: calc(50% - 207px + 343px); top: 419px; width: 38px; }
+  #s-window2 .el[data-e="w2-stack-3"] { left: calc(50% - 207px + 297px); top: 465px; width: 38px; }
+  #s-window2 .el[data-e="w2-stack-4"] { left: calc(50% - 207px + 343px); top: 465px; width: 38px; }
+}
+@media (max-width:413px) {
+  #s-window2 .el[data-e="w2-stack-1"] { left: calc(50% - 160px + 215px); top: 414px; width: 32px; }
+  #s-window2 .el[data-e="w2-stack-2"] { left: calc(50% - 160px + 255px); top: 414px; width: 32px; }
+  #s-window2 .el[data-e="w2-stack-3"] { left: calc(50% - 160px + 215px); top: 454px; width: 32px; }
+  #s-window2 .el[data-e="w2-stack-4"] { left: calc(50% - 160px + 255px); top: 454px; width: 32px; }
+}
+
+/* WrappedTs: "View on GitHub" button under the last paragraph (below the video on phones). */
+#s-window2 .el[data-e="w2-github"] { z-index: 12; width: max-content; }
+@media (min-width:1200px) { #s-window2 .el[data-e="w2-github"] { left: calc(50% - 600px + 690px); top: 500px; } }
+@media (min-width:960px) and (max-width:1199px) {
+  #s-window2 .el[data-e="w2-github"] { left: calc(50% - 480px + 530px); top: 517px; }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 672px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 570px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 639px; }
+}
+@media (min-width:640px) and (max-width:959px) { #s-window2 .el[data-e="w2-github"] { left: calc(50% - 320px + 340px); top: 493px; } }
+@media (min-width:414px) and (max-width:639px) {
+  #s-window2 .el[data-e="w2-github"] { left: calc(50% - 207px + 15px); top: 575px; }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 735px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 635px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 702px; }
+}
+@media (max-width:413px) {
+  #s-window2 .el[data-e="w2-github"] { left: calc(50% - 160px + 15px); top: 527px; }
+  #s-window2 .ab, #s-window2 .ab-fill { height: 690px; }
+  #s-window2 .el[data-e="1712940491446"] { height: 590px; }
+  #s-window2 .el[data-e="1713533860358"] { top: 657px; }
+}

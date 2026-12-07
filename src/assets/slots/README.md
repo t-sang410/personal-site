@@ -55,31 +55,9 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `icons-trash-orange` | 113 |
 | `icons-macintosh-comp` | 573 |
 | `icons-hello-png-1` | 151 |
-| `window2-image-1` | 345 |
-| `window2-image-2` | 113 |
-| `window2-image-3` | 49 |
-| `window2-book` | 602 |
-| `window2-command-for-book` | 196 |
-| `window2-piece-1` | 55 |
-| `window2-piece-2` | 42 |
-| `window2-piece-3` | 42 |
-| `window2-piece-4` | 42 |
-| `window2-piece-5` | 14 |
-| `window2-piece-6` | 14 |
-| `window2-piece-7` | 42 |
-| `window2-piece-8` | 14 |
-| `window2-piece-9` | 14 |
-| `window2-piece-10` | 14 |
-| `window2-piece-11` | 14 |
-| `window2-piece-12` | 14 |
-| `window2-piece-13` | 14 |
-| `window2-piece-14` | 14 |
-| `window2-piece-15` | 14 |
-| `window2-piece-16` | 42 |
-| `window2-piece-17` | 42 |
-| `window2-piece-18` | 42 |
-| `window2-piece-19` | 55 |
-| `window2-piece-20` | 42 |
+| `window2-image-1` | done (replaced by the demo video, public/media/wrappedts-demo.mp4) |
+| `window2-stack-nextjs`, `-fastapi`, `-d3`, `-animejs` | done (Simple Icons, CC0, tinted in brand colours; replaced window2-image-2 and -3) |
+| `window2-book`, `window2-command-for-book`, `window2-piece-1`..`20` | removed (left side of the WrappedTs window cleared for the video) |
 | `legend-general-magic` | 259 |
 | `legend-solitaire` | 299 |
 | `legend-facebook` | 327 |
