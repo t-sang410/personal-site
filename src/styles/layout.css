@@ -577,3 +577,37 @@
   #s-lucky .el[data-e="1714038681019"] { top: 470px; left: calc(50% - 160px + 246px); }
   #s-lucky .ab, #s-lucky .ab-fill { height: 750px; }
 }
+
+/* PictureThis: "View on GitHub" button under "Built in...", same indent. */
+#s-lucky .el[data-e="p2-github"] { z-index: 12; width: max-content; }
+@media (min-width:1200px) { #s-lucky .el[data-e="p2-github"] { left: calc(50% - 600px + 337px); top: 730px; } }
+@media (min-width:960px) and (max-width:1199px) { #s-lucky .el[data-e="p2-github"] { left: calc(50% - 480px + 179px); top: 719px; } }
+@media (min-width:640px) and (max-width:959px) { #s-lucky .el[data-e="p2-github"] { left: calc(50% - 320px + 20px); top: 798px; } #s-lucky .ab, #s-lucky .ab-fill { height: 860px; } }
+@media (min-width:414px) and (max-width:639px) { #s-lucky .el[data-e="p2-github"] { left: calc(50% - 207px + 15px); top: 797px; } #s-lucky .ab, #s-lucky .ab-fill { height: 855px; } }
+@media (max-width:413px) { #s-lucky .el[data-e="p2-github"] { left: calc(50% - 160px + 15px); top: 735px; } #s-lucky .ab, #s-lucky .ab-fill { height: 790px; } }
+
+/* PictureThis: the team paragraph grew a line or two ("480 px JPEG and a prompt-engineered brief"); push what follows down. */
+@media (min-width:960px) and (max-width:1199px) {
+  #s-lucky .el[data-e="1713452048892"] { top: 671px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 691px; }
+  #s-lucky .el[data-e="p2-github"] { top: 731px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-lucky .el[data-e="1713452048892"] { top: 758px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 778px; }
+  #s-lucky .el[data-e="p2-github"] { top: 814px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 876px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-lucky .el[data-e="1713452048892"] { top: 760px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 779px; }
+  #s-lucky .el[data-e="p2-github"] { top: 813px; }
+  #s-lucky .el[data-e="1714038681019"] { top: 762px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 871px; }
+}
+@media (max-width:413px) {
+  #s-lucky .el[data-e="1713452048892"] { top: 698px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 717px; }
+  #s-lucky .el[data-e="p2-github"] { top: 751px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 806px; }
+}
