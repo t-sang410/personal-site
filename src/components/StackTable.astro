@@ -1,12 +1,13 @@
 ---
 // The tech stack as a retro window: each technology is a key; hovering, focusing or tapping one
 // shows where I've used it in the readout at the bottom. Edit the lists below to change it.
-// Keep every "where" line to things that are true and on my resume or the site.
+// Keep every "where" line to things that are true and on my resume. Name only places that are on the site;
+// a technology used only elsewhere says "not mentioned on this site (yet)". StarryCraze is called "my internship".
 interface Tech { name: string; where: string }
 interface Group { title: string; items: Tech[] }
 const groups: Group[] = [
   { title: 'Languages', items: [
-    { name: 'Python', where: 'Claude Job Search, the StarryCraze media pipeline, and the StressLab and WrappedTs backends' },
+    { name: 'Python', where: 'Claude Job Search, my internship’s media pipeline and the WrappedTs backend' },
     { name: 'TypeScript', where: 'PictureThis, WrappedTs and this website' },
     { name: 'JavaScript', where: 'Claude Job Search’s Node.js resume tools and this website' },
     { name: 'SQL', where: 'Claude Job Search, which stores 4,000+ postings in SQLite' },
@@ -14,37 +15,39 @@ const groups: Group[] = [
     { name: 'C / C++', where: 'UBC coursework' },
   ] },
   { title: 'Frontend', items: [
-    { name: 'React', where: 'the StressLab dashboard and WrappedTs' },
+    { name: 'React', where: 'WrappedTs' },
     { name: 'React Native', where: 'PictureThis, on iOS and Android with Expo' },
-    { name: 'Next.js', where: 'StressLab and WrappedTs' },
-    { name: 'Tailwind CSS', where: 'the StressLab dashboard' },
+    { name: 'Next.js', where: 'WrappedTs' },
+    { name: 'Tailwind CSS', where: 'not mentioned on this site (yet)' },
     { name: 'React Native Skia', where: 'the PictureThis photo editor' },
     { name: 'D3.js', where: 'the WrappedTs squad network graph' },
     { name: 'Anime.js', where: 'the WrappedTs slide animations' },
-    { name: 'Recharts', where: 'StressLab equity curves and WrappedTs charts' },
+    { name: 'Recharts', where: 'the WrappedTs charts' },
     { name: 'Astro', where: 'this website' },
   ] },
   { title: 'Backend & Data', items: [
-    { name: 'FastAPI', where: 'the StressLab backtesting service and the WrappedTs chat analysis' },
+    { name: 'FastAPI', where: 'the WrappedTs chat analysis' },
     { name: 'SQLite', where: 'Claude Job Search' },
     { name: 'Playwright', where: 'Claude Job Search, to scrape job boards' },
     { name: 'pytest', where: 'Claude Job Search, with 248 tests' },
-    { name: 'FFmpeg', where: 'the StarryCraze media pipeline' },
-    { name: 'JWT + Argon2', where: 'StressLab sign-in' },
+    { name: 'FFmpeg', where: 'my internship’s media pipeline' },
+    { name: 'JWT + Argon2', where: 'not mentioned on this site (yet)' },
   ] },
   { title: 'AI & ML', items: [
-    { name: 'Claude Code', where: 'Claude Job Search, where it makes the apply-or-skip calls, and building this website' },
-    { name: 'Claude API', where: 'the StarryCraze media pipeline' },
-    { name: 'PyTorch', where: 'StressLab, where I trained an LSTM that predicts strategy failure' },
-    { name: 'scikit-learn', where: 'StressLab, for an Isolation Forest variant' },
+    { name: 'Claude Code', where: 'Claude Job Search, where it makes the apply-or-skip calls' },
+    { name: 'Claude API', where: 'my internship’s media pipeline' },
+    { name: 'PyTorch', where: 'not mentioned on this site (yet)' },
+    { name: 'scikit-learn', where: 'not mentioned on this site (yet)' },
     { name: 'AWS Bedrock', where: 'PictureThis (Llama 3.2 Vision, then Amazon Nova Lite)' },
-    { name: 'Gemini API', where: 'the StarryCraze pipeline, as the fallback when Claude is down' },
-    { name: 'whisper.cpp', where: 'the StarryCraze pipeline, to catch glitched narration' },
+    { name: 'Gemini API', where: 'my internship’s media pipeline, as the fallback when Claude is down' },
+    { name: 'whisper.cpp', where: 'my internship’s media pipeline, to catch glitched narration' },
   ] },
   { title: 'Infra & Tools', items: [
-    { name: 'Git', where: 'every project' },
-    { name: 'Linux / systemd', where: 'the StarryCraze pipeline, running 24/7' },
-    { name: 'Google Cloud', where: 'the StarryCraze pipeline, on a Compute Engine VM' },
+    { name: 'Git', where: 'every project, plus my internship' },
+    { name: 'Docker', where: 'my internship, where I proposed containerizing the team’s CI/CD workflow' },
+    { name: 'Kubernetes', where: 'my internship, where I proposed Kubernetes to orchestrate the team’s deployments' },
+    { name: 'Linux / systemd', where: 'my internship, running the media pipeline 24/7' },
+    { name: 'Google Cloud', where: 'my internship, hosting the media pipeline on a Compute Engine VM' },
   ] },
 ];
 const idle = 'Hover over a technology to see where I’ve used it.';

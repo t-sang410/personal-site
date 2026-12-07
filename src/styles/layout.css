@@ -871,5 +871,8 @@
 }
 @media (min-width:960px) and (max-width:1199px) {
   #s-icons .el[data-e="stack-table"] { top: 255px; }
-  #s-icons .el[data-e="1714035509465"] { top: 386px; }
+  #s-icons .el[data-e="1714035509465"] { top: 401px; }
 }
+/* The table grew a row of keys (Docker, Kubernetes) at these widths. */
+@media (min-width:960px) and (max-width:1199px) { #s-icons .ab, #s-icons .ab-fill { height: 945px; } #s-icons .el[data-e="1714075265367"] { top: 905px; } }
+@media (min-width:414px) and (max-width:639px) { #s-icons .ab, #s-icons .ab-fill { height: 1135px; } }
