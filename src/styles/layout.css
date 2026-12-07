@@ -798,3 +798,16 @@
 /* Each menu bar link sits in its own box: a black outline that fills black (yellow text) on hover. */
 #s-menubar .el[data-e="menubar-links"] .at { box-sizing: border-box; border: 1px solid #000; padding: 0 6px; background-color: #fff; }
 @media (max-width:959px) { #s-menubar .el[data-e="menubar-links"] { gap: 8px; } #s-menubar .el[data-e="menubar-links"] .at { border-width: 2px; padding: 0 8px; } }
+
+/* Tech stack landing spot: a pixel-art laptop (tools/draw_laptop.py) replaces the old Macintosh composite.
+   The copied 90% brightness filter dulled its colours, and the separate "hello" screen overlay is gone. */
+#s-icons .el[data-e="1714035509465"] { -webkit-filter: none; filter: none; }
+#s-icons .el[data-e="1714035509465"] .at-img { image-rendering: pixelated; }
+
+/* Tech stack header: "TECH STACK" in one block, centred (replaces the three placeholder words "odio ut dolor"). */
+#s-icons .el[data-e="1714035509445"] { left: 50%; width: max-content; transform: translateX(-50%); }
+#s-icons .el[data-e="1714035509445"] .at { white-space: nowrap; }
+
+/* WrappedTs window has no title, so its title bar stripes run the full width instead of leaving a gap. */
+#s-window2 .win-bar .at::before { width: calc(100% - 4px); }
+#s-window2 .win-bar .at::after { display: none; }

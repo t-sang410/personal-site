@@ -44,8 +44,8 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `icons-bomb-red` | 113 |
 | `icons-safe-green` | 113 |
 | `icons-trash-orange` | 113 |
-| `icons-macintosh-comp` | 573 |
-| `icons-hello-png-1` | 151 |
+| `icons-macintosh-comp` | done (pixel-art laptop with code on screen, tools/draw_laptop.py; the tech stack logos fall into it) |
+| `icons-hello-png-1` | removed (it was the old Mac's screen; the laptop draws its own) |
 | `window2-image-1` | done (replaced by the demo video, public/media/wrappedts-demo.mp4) |
 | `window2-stack-nextjs`, `-fastapi`, `-d3`, `-animejs` | done (Simple Icons, CC0, tinted in brand colours; replaced window2-image-2 and -3) |
 | `window2-book`, `window2-command-for-book`, `window2-piece-1`..`20` | removed (left side of the WrappedTs window cleared for the video) |
