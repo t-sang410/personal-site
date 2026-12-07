@@ -1060,3 +1060,17 @@
 
 /* Contact footer: the Playwright logo's CC BY 4.0 credit sits on its own line under the design credit. */
 #s-legend .credit-line { display: block; margin-top: 0.35em; }
+
+/* Phones and tablets: the header gets a solid strip, like the desktop bar, so the page scrolls underneath it
+   instead of showing through the GitHub / Resume / menu buttons. The strip is the 59px-tall artboard, so it scales
+   with the rest of the header. Menu links stop just below it (scroll-padding = 59px at the artboard's scale). */
+@media (max-width:959px) {
+  #s-menubar .ab-fill { background-color: #f7f7f7; border-bottom: 1px solid #000; box-sizing: border-box; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  /* same 15px top gap as on phones, so the buttons sit in the middle of the strip */
+  #s-menubar .el[data-e="menubar-links"], #s-menubar .el[data-e="1714988235094"] { top: 15px; }
+  html { scroll-padding-top: calc(100vw * 59 / 640); }
+}
+@media (min-width:414px) and (max-width:639px) { html { scroll-padding-top: calc(100vw * 59 / 414); } }
+@media (max-width:413px) { html { scroll-padding-top: calc(100vw * 59 / 320); } }
