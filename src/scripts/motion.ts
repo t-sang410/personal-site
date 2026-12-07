@@ -261,3 +261,14 @@ document.querySelectorAll<HTMLElement>('.demo').forEach((wrap) => {
   video.addEventListener('play', () => { wrap.classList.add('playing'); video.controls = true; });
   video.addEventListener('ended', () => { wrap.classList.remove('playing'); video.controls = false; video.load(); });
 });
+
+/* ---------- menu bar logo: back to the top without reloading ----------
+   The link points at #top (which browsers treat as the top of the page) so it still works without
+   JavaScript; here it scrolls up (smoothly unless the visitor prefers reduced motion) and keeps the URL clean. */
+document.querySelectorAll<HTMLAnchorElement>('[data-to-top]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+});
