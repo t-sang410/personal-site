@@ -1053,3 +1053,5 @@
   #s-legend .el[data-e="1714226215671"] { left: calc(50% - 160px + 135px); top: 1474px; }
   #s-legend .el[data-e="1714226215668"] { height: 550px; }
 }
+/* "connect." is longer than the old word, so the second line of the big Contact text sizes to its word. */
+#s-legend .el[data-e="1714226215699"] { width: max-content; }
