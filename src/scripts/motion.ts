@@ -41,12 +41,15 @@ function lerp(a: Step, b: Step, t: number): Step {
   const m = (x: number, y: number) => x + (y - x) * t;
   return { mx: m(a.mx, b.mx), my: m(a.my, b.my), sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), op: m(a.op, b.op), ro: m(a.ro, b.ro) };
 }
-function triggerLine(el: Element): number {
+// The artboard's CSS zoom (upscaled sections). Scroll distances, delays and offsets are in artboard px,
+// so they grow with the zoom, the same as on the reference site.
+const zoomOf = (el: Element) => parseFloat(getComputedStyle(el.closest('.ab') || el).zoom) || 1;
+function triggerLine(el: Element, zoom: number): number {
   // trg is where in the window the element's top starts the animation: 0 top, 0.5 middle, 1 bottom.
-  // A positive offset starts it that many px later.
+  // The offset moves that line down (a positive offset starts it earlier), as on the reference site.
   const trg = +(attr(el, 'sbs-trg') ?? 1);
   const ofs = +(attr(el, 'sbs-trgofst') ?? 0);
-  return trg * innerHeight - ofs;
+  return trg * innerHeight + ofs * zoom;
 }
 const absTop = (el: Element) => el.getBoundingClientRect().top + scrollY;
 
@@ -71,33 +74,38 @@ function playSequence(el: HTMLElement, steps: Step[], loop: boolean, reverse = f
 }
 
 /* ---------- scroll-based sequences ---------- */
-type ScrollItem = { el: HTMLElement; steps: Step[]; start: number };
+type ScrollItem = { el: HTMLElement; steps: Step[]; start: number; zoom: number };
 let scrollItems: ScrollItem[] = [];
 function measureScroll() {
   for (const it of scrollItems) {
     it.el.style.translate = ''; // measure without our own offset
-    it.start = absTop(it.el) - triggerLine(it.el);
+    it.zoom = zoomOf(it.el);
+    it.start = absTop(it.el) - triggerLine(it.el, it.zoom);
   }
   updateScroll();
 }
 function updateScroll() {
   const y = scrollY;
-  for (const { el, steps, start } of scrollItems) {
-    let p = y - start;
+  for (const { el, steps, start, zoom } of scrollItems) {
+    // progress in artboard px; before the trigger it is 0, so steps that take no scroll at all
+    // (like "hide, then fade in later") already apply, and the element waits in that state
+    let p = Math.max(0, (y - start) / zoom);
     let cur = steps[0];
     let extraY = 0;
+    let held = false; // was the previous step pinned? Then it stays pinned through this step's delay
     for (const s of steps.slice(1)) {
-      const dd = s.dd || 0, di = s.di || 0;
-      if (p <= dd) break;
+      // a "fixed" step pins the element in the window while it plays
+      const dd = s.dd || 0, di = s.di || 0, pin = s.fi === 'fixed';
+      if (p < dd) { if (held) extraY += p; break; }
       p -= dd;
+      if (held) extraY += dd;
+      held = pin;
       if (p < di) {
-        const t = di ? p / di : 1;
-        cur = lerp(cur, s, t);
-        if (s.fi === 'fixed') extraY = p;
-        p = -1;
+        cur = lerp(cur, s, p / di);
+        if (pin) extraY += p;
         break;
       }
-      if (s.fi === 'fixed') extraY += di;
+      if (pin) extraY += di;
       p -= di;
       cur = s;
     }
@@ -106,8 +114,14 @@ function updateScroll() {
 }
 
 /* ---------- set up animated elements ---------- */
+// A plain fade-in style plays on its own once the element is in view, after its delay. When an element
+// also has a scroll sequence, the fade-in wins, as on the reference site (the About Me chat bubbles
+// appear one after another).
+const fadeOnly = (el: HTMLElement) => !!el.dataset.animateStyle &&
+  (!el.hasAttribute('data-animate-sbs-opts') || el.getAttribute('data-animate-sbs-event') === 'scroll');
 function setupAnimations() {
-  const mobile = innerWidth < 960;
+  // below the desktop layout only elements marked data-animate-mobile="y" animate, as on the reference site
+  const mobile = innerWidth < 1200;
   const els = document.querySelectorAll<HTMLElement>('[data-animate-sbs-opts], [data-animate-style]');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -123,7 +137,7 @@ function setupAnimations() {
     if (mobile && el.dataset.animateMobile !== 'y' && !el.closest('#s-loader')) continue;
     const steps = parseSteps(attr(el, 'sbs-opts'));
     const event = el.getAttribute('data-animate-sbs-event');
-    if (el.dataset.animateStyle && !steps) {
+    if (fadeOnly(el)) {
       if (reduced) continue;
       el.style.opacity = '0';
       io.observe(el);
@@ -132,7 +146,7 @@ function setupAnimations() {
     if (!steps) continue;
     if (reduced) { apply(el, steps[steps.length - 1]); continue; }
     apply(el, steps[0]);
-    if (event === 'scroll') scrollItems.push({ el, steps, start: 0 });
+    if (event === 'scroll') scrollItems.push({ el, steps, start: 0, zoom: 1 });
     else if (event === 'hover' || event === 'click') {
       const ids = (el.getAttribute('data-animate-sbs-trgels') || '').split(',').filter(Boolean);
       const triggers = ids.length ? ids.map((id) => document.querySelector(`[data-e="${id}"]`)).filter(Boolean) as HTMLElement[] : [el];
@@ -152,7 +166,7 @@ function setupAnimations() {
   measureScroll();
 }
 function startIntoView(el: HTMLElement) {
-  if (el.dataset.animateStyle && !el.hasAttribute('data-animate-sbs-opts')) {
+  if (fadeOnly(el)) {
     const dur = (+(el.dataset.animateDuration || 1)) * 1000;
     const delay = (+(el.dataset.animateDelay || 0)) * 1000;
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay, fill: 'forwards' });
