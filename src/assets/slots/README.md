@@ -47,7 +47,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `window2-book`, `window2-command-for-book`, `window2-piece-1`..`20` | removed (left side of the WrappedTs window cleared for the video) |
 | `legend-photo-01`..`13` | done (gallery photos, resized to 900px with all metadata stripped; laid out by tools/gallery_layout.py, which also sets each photo's place on the note. They replaced legend-general-magic, -solitaire, -facebook, -macpaint, -windows, -wired, -fossil, -pinterest, -calculator, -screen-gif, -next-computer-3, -aiga-4, -aiga-gif) |
 | `legend-image-1` | done (the yellow note SVG from the reference site, static.tildacdn.com …/_.svg; holds the places list) |
-| `legend-return-icon` | 66 |
+| `legend-return-icon` | done (the pixel mouse-pointer "Return" icon SVG from the reference site, static.tildacdn.com …/return_icon.svg; scrolls back to the top) |
 | `legend-social01`, `-02`, `-03` | removed (the Contact window links are in src/components/ContactCard.astro) |
 | `legend-image-2` | removed (replaced by the contact card) |
 | `sources-image-1` | 366 |
