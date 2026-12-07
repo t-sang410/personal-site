@@ -1,4 +1,4 @@
-// Page motion: loader, step-by-step animations (on entering view, on scroll, on hover),
+// Page motion: step-by-step animations (on entering view, on scroll, on hover),
 // fade-ins, draggable desktop icons and pop-ups.
 
 type Step = { mx: number; my: number; sx: number; sy: number; op: number; ro: number;
@@ -136,7 +136,7 @@ function setupAnimations() {
 
   scrollItems = [];
   for (const el of els) {
-    if (mobile && el.dataset.animateMobile !== 'y' && !el.closest('#s-loader')) continue;
+    if (mobile && el.dataset.animateMobile !== 'y' ) continue;
     const steps = parseSteps(attr(el, 'sbs-opts'));
     const event = el.getAttribute('data-animate-sbs-event');
     if (fadeOnly(el)) {
@@ -225,8 +225,7 @@ function setupPopups() {
     if (!a) return;
     if (a.hasAttribute('data-close')) { closeAll(); return; }
     const href = a.getAttribute('href');
-    if (href === '#sources') { e.preventDefault(); open('sources-popup'); }
-    else if (href === '#menu') { e.preventDefault(); open('menu-popup'); }
+    if (href === '#menu') { e.preventDefault(); open('menu-popup'); }
     else if (a.closest('.popup')) {
       closeAll();
       const target = href && href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
@@ -240,23 +239,6 @@ function setupPopups() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 }
 
-/* ---------- loader ---------- */
-function setupLoader() {
-  const loader = document.getElementById('s-loader');
-  if (!loader) return;
-  if (reduced || sessionStorage.getItem('seenLoader')) { loader.classList.add('done'); return; }
-  document.documentElement.style.overflow = 'hidden';
-  const finish = () => {
-    loader.classList.add('done');
-    document.documentElement.style.overflow = '';
-    sessionStorage.setItem('seenLoader', '1');
-    measureScroll();
-  };
-  const go = () => setTimeout(finish, 3000);
-  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
-}
-
-setupLoader();
 setupAnimations();
 setupDrag();
 setupPopups();

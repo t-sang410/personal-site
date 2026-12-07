@@ -15,11 +15,9 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `hero-trash` | done (pixel icon, label "Trash") |
 | `hero-soccer` | done (pixel icon, label "Soccer") |
 | `hero-music` | done (pixel icon, label "Music") |
-| `loader-mac` | 200 |
-| `loader-hello-mac` | 200 |
-| `loader-mac-face` | 200 |
+| `loader-mac`, `loader-hello-mac`, `loader-mac-face` | removed (the loading screen was taken out) |
 | `menubar-logo` | done (19px pixel-art head, tools/draw_story_art.py) |
-| `menubar-menu-icon` | 20 |
+| `menubar-menu-icon` | removed (the phone menu button is an inline SVG hamburger in index.astro) |
 | `story-face` | done (pixel art, tools/draw_story_art.py; `story-face-hover` is the greyscale hover copy) |
 | `story-vlt` | done (VLT pixel art; `story-vlt-hover` is the greyscale hover copy) |
 | `story-hk-flag` | done (pixel art, tools/draw_story_art.py; `story-hk-flag-hover` is the greyscale hover copy) |
@@ -30,7 +28,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `window1-stack-playwright` | done (official Playwright logo, © Microsoft, CC BY 4.0, from github.com/microsoft/playwright.dev; credit kept in the file) |
 | `window1-books` | done (Claude Code mascot, vector SVG) |
 | `window1-one-book` | removed (replaced by the "View on GitHub" button) |
-| `window1-hog` | 131 |
+| `window1-hog` | removed |
 | `lucky-camera` | done (pixel-art camera facing left, tools/draw_lucky_camera.py; replaced the top-right 2x2 cluster lucky-image-5..8 and its two marks) |
 | `lucky-stack-react`, `-typescript`, `-expo` | done (Simple Icons, CC0, tinted in brand colours; replaced the left cluster lucky-image-1..4 and its two marks) |
 | `lucky-stack-aws` | done (AWS logo from Devicon 2.17.0, MIT; credit kept in the file) |
@@ -50,8 +48,5 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `legend-return-icon` | done (the pixel mouse-pointer "Return" icon SVG from the reference site, static.tildacdn.com …/return_icon.svg; scrolls back to the top) |
 | `legend-social01`, `-02`, `-03` | removed (the Contact window links are in src/components/ContactCard.astro) |
 | `legend-image-2` | removed (replaced by the contact card) |
-| `sources-image-1` | 366 |
-| `mobmenu-logo` | 80 |
-| `mobmenu-social01` | 25 |
-| `mobmenu-social03` | 25 |
-| `mobmenu-social02` | 25 |
+| `sources-image-1` | removed (the Sources pop-up was taken out) |
+| `mobmenu-logo`, `mobmenu-social01`..`03` | removed (the phone menu keeps just its links) |
