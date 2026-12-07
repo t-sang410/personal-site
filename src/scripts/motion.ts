@@ -36,6 +36,8 @@ function frame(s: Step, extraY = 0) {
 function apply(el: HTMLElement, s: Step, extraY = 0) {
   const f = frame(s, extraY);
   el.style.translate = f.translate; el.style.rotate = f.rotate; el.style.scale = f.scale; el.style.opacity = f.opacity;
+  // an element faded right out (like a gallery photo before it drops in) must not catch hovers or clicks
+  el.style.pointerEvents = s.op < 0.05 ? 'none' : '';
 }
 function lerp(a: Step, b: Step, t: number): Step {
   const m = (x: number, y: number) => x + (y - x) * t;

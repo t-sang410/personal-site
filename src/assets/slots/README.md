@@ -45,25 +45,13 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `window2-image-1` | done (replaced by the demo video, public/media/wrappedts-demo.mp4) |
 | `window2-stack-nextjs`, `-fastapi`, `-d3`, `-animejs` | done (Simple Icons, CC0, tinted in brand colours; replaced window2-image-2 and -3) |
 | `window2-book`, `window2-command-for-book`, `window2-piece-1`..`20` | removed (left side of the WrappedTs window cleared for the video) |
-| `legend-general-magic` | 259 |
-| `legend-solitaire` | 299 |
-| `legend-facebook` | 327 |
-| `legend-macpaint` | 297 |
-| `legend-windows` | 158 |
-| `legend-wired` | 109 |
+| `legend-photo-01`..`13` | done (gallery photos, resized to 900px with all metadata stripped; laid out by tools/gallery_layout.py, which also sets each photo's place on the note. They replaced legend-general-magic, -solitaire, -facebook, -macpaint, -windows, -wired, -fossil, -pinterest, -calculator, -screen-gif, -next-computer-3, -aiga-4, -aiga-gif) |
 | `legend-image-1` | done (the yellow note SVG from the reference site, static.tildacdn.com …/_.svg; holds the places list) |
 | `legend-return-icon` | 66 |
 | `legend-social02` | 34 |
-| `legend-fossil` | 137 |
-| `legend-pinterest` | 114 |
 | `legend-social03` | 34 |
 | `legend-social01` | 34 |
 | `legend-image-2` | 252 |
-| `legend-calculator` | 110 |
-| `legend-screen-gif` | 313 |
-| `legend-next-computer-3` | 313 |
-| `legend-aiga-4` | 261 |
-| `legend-aiga-gif` | 261 |
 | `sources-image-1` | 366 |
 | `mobmenu-logo` | 80 |
 | `mobmenu-social01` | 25 |
