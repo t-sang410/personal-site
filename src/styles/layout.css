@@ -531,3 +531,49 @@
   #s-lucky .el[data-e="1714038916586"] { left: calc(50% - 160px + 12px); top: 250px; width: 30px; }
   #s-lucky .el[data-e="1714038916577"] { left: calc(50% - 160px + 50px); top: 250px; width: 30px; }
 }
+
+/* PictureThis: "Under the hood" header (p2-head, styled like "Live frames...") and the team paragraph (p2-team),
+   indented like the opening paragraph; "Plus manual controls" and "Built in..." follow on single lines that run
+   right, indented like "It coaches...", dropping below the video wherever they would cross it. */
+#s-lucky .el[data-e="p2-head"] { z-index: 12; }
+#s-lucky .el[data-e="p2-head"] .at { color: #000; font-size: 18px; font-family: var(--mono); line-height: 1.35; font-weight: 500; letter-spacing: -0.5px; text-transform: uppercase; }
+#s-lucky .el[data-e="p2-team"] { z-index: 12; }
+#s-lucky .el[data-e="p2-team"] .at { color: #000; font-size: 13px; font-family: var(--mono); line-height: 1.25; font-weight: 500; letter-spacing: -0.5px; }
+@media (max-width:959px) { #s-lucky .el[data-e="p2-head"] .at { font-size: 15px; } }
+@media (max-width:639px) { #s-lucky .el[data-e="p2-head"] .at { font-size: 14px; line-height: 1.25; } #s-lucky .el[data-e="p2-team"] .at { font-size: 12px; } }
+@media (min-width:1200px) {
+  #s-lucky .el[data-e="p2-head"] { top: 497px; left: calc(50% - 600px + 245px); width: 260px; }
+  #s-lucky .el[data-e="p2-team"] { top: 524px; left: calc(50% - 600px + 245px); width: 260px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 671px; left: calc(50% - 600px + 337px); width: 388px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 690px; left: calc(50% - 600px + 337px); width: 388px; }
+}
+@media (min-width:960px) and (max-width:1199px) {
+  #s-lucky .el[data-e="p2-head"] { top: 473px; left: calc(50% - 480px + 256px); width: 220px; }
+  #s-lucky .el[data-e="p2-team"] { top: 500px; left: calc(50% - 480px + 256px); width: 220px; }
+  #s-lucky .el[data-e="1713451904329"] { top: 418px; left: calc(50% - 480px + 490px); }
+  #s-lucky .el[data-e="1713452048892"] { top: 650px; left: calc(50% - 480px + 179px); width: 300px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 679px; left: calc(50% - 480px + 179px); width: 388px; }
+}
+@media (min-width:640px) and (max-width:959px) {
+  #s-lucky .el[data-e="p2-head"] { top: 595px; left: calc(50% - 320px + 174px); width: 270px; }
+  #s-lucky .el[data-e="p2-team"] { top: 620px; left: calc(50% - 320px + 174px); width: 270px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 742px; left: calc(50% - 320px + 20px); width: 400px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 762px; left: calc(50% - 320px + 20px); width: 400px; }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 825px; }
+}
+@media (min-width:414px) and (max-width:639px) {
+  #s-lucky .el[data-e="p2-head"] { top: 609px; left: calc(50% - 207px + 113px); width: 252px; }
+  #s-lucky .el[data-e="p2-team"] { top: 631px; left: calc(50% - 207px + 113px); width: 252px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 744px; left: calc(50% - 207px + 15px); width: 300px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 763px; left: calc(50% - 207px + 15px); width: 310px; }
+  #s-lucky .el[data-e="1714038681019"] { top: 746px; left: calc(50% - 207px + 340px); }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 815px; }
+}
+@media (max-width:413px) {
+  #s-lucky .el[data-e="p2-head"] { top: 532px; left: calc(50% - 160px + 90px); width: 213px; }
+  #s-lucky .el[data-e="p2-team"] { top: 554px; left: calc(50% - 160px + 90px); width: 213px; }
+  #s-lucky .el[data-e="1713452048892"] { top: 682px; left: calc(50% - 160px + 15px); width: 290px; }
+  #s-lucky .el[data-e="1713452080979"] { top: 701px; left: calc(50% - 160px + 15px); width: 295px; }
+  #s-lucky .el[data-e="1714038681019"] { top: 470px; left: calc(50% - 160px + 246px); }
+  #s-lucky .ab, #s-lucky .ab-fill { height: 750px; }
+}
