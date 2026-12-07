@@ -886,3 +886,13 @@
 @media screen and (max-width: 413px) {
   #s-legend .ab, #s-legend .ab-fill { height: 1430px; }
 }
+
+/* Gallery header: "GALLERY" in one block, centred (replaces the two placeholder words "mauris aliqua"). */
+#s-legend .el[data-e="1714075497461"] { left: 50%; width: max-content; transform: translateX(-50%); }
+
+/* Gallery note: the places list (one block now, the small line above it was removed) is centred in the yellow note.
+   Its scroll trigger offset is the note's plus the same gap, so the two stay pinned together. */
+#s-legend .el[data-e="1714075785967"] { top: 376px; }
+@media (min-width:640px) and (max-width:959px) { #s-legend .el[data-e="1714075785967"] { top: 362px; } }
+@media (min-width:414px) and (max-width:639px) { #s-legend .el[data-e="1714075785967"] { top: 467px; } }
+@media (max-width:413px) { #s-legend .el[data-e="1714075785967"] { top: 499px; } }

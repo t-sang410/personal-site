@@ -51,7 +51,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `legend-macpaint` | 297 |
 | `legend-windows` | 158 |
 | `legend-wired` | 109 |
-| `legend-image-1` | 347 |
+| `legend-image-1` | done (the yellow note SVG from the reference site, static.tildacdn.com …/_.svg; holds the places list) |
 | `legend-return-icon` | 66 |
 | `legend-social02` | 34 |
 | `legend-fossil` | 137 |
