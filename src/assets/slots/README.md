@@ -23,7 +23,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `story-hk-flag` | done (pixel art, tools/draw_story_art.py; `story-hk-flag-hover` is the greyscale hover copy) |
 | `story-bucket` | done (photo) |
 | `window1-image-1` | removed (the spot holds the skills bar chart, HTML in index.astro) |
-| `window1-image-2` | removed (the animated radar is src/components/RadarScope.astro) |
+| `window1-image-2` | removed (the animated radar is src/components/RadarScope.astro; the falling Claude logo now uses `window1-stack-claude`) |
 | `window1-stack-python`, `-sqlite` | done (Simple Icons, CC0, tinted in brand colours) |
 | `window1-stack-claude` | done (Claude starburst, tools/draw_radar.py) |
 | `window1-stack-playwright` | done (official Playwright logo, © Microsoft, CC BY 4.0, from github.com/microsoft/playwright.dev; credit kept in the file) |
