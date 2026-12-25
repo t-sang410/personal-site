@@ -25,7 +25,7 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `window1-image-1` | removed (the spot holds the skills bar chart, HTML in index.astro) |
 | `window1-image-2` | removed (the animated radar is src/components/RadarScope.astro) |
 | `window1-stack-python`, `-sqlite` | done (Simple Icons, CC0, tinted in brand colours) |
-| `window1-stack-pytest` | done (text badge, tools/draw_radar.py) |
+| `window1-stack-claude` | done (Claude starburst, tools/draw_radar.py) |
 | `window1-stack-playwright` | done (official Playwright logo, © Microsoft, CC BY 4.0, from github.com/microsoft/playwright.dev; credit kept in the file) |
 | `window1-books` | done (pixel posting cards, tools/draw_radar.py) |
 | `window1-one-book` | removed (replaced by the "View on GitHub" button) |

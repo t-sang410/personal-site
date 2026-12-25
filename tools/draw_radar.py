@@ -3,7 +3,7 @@
 Usage: python3 tools/draw_radar.py src/assets/slots
 Writes:
   window1-books.svg         a stack of posting cards: two kept (tick), one filtered out (cross)
-  window1-stack-pytest.svg  a "pytest" badge for the stack icons
+  window1-stack-claude.svg  a Claude starburst for the stack icons (the LLM role sorter)
 The animated radar itself is src/components/RadarScope.astro.
 """
 import os
@@ -46,16 +46,27 @@ def cards():
     return svg(w, h, cells, "Posting cards: two kept, one filtered out")
 
 
-def pytest_badge():
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="pytest">'
-            '<rect x="1" y="5" width="22" height="14" fill="#fff" stroke="#000" stroke-width="1.2"/>'
-            '<rect x="1" y="5" width="22" height="3.2" fill="#0a9edc" stroke="#000" stroke-width="1.2"/>'
-            '<text x="12" y="16.4" text-anchor="middle" font-family="Menlo, monospace" font-size="6.4" '
-            'font-weight="700" fill="#000">pytest</text></svg>\n')
+def claude_mark():
+    """A Claude-style starburst: 12 tapered rays of uneven length in Claude's orange."""
+    import math
+    lengths = (10.6, 8.4, 10.0, 8.9, 10.8, 8.2, 10.3, 9.0, 10.7, 8.5, 9.8, 8.8)
+    parts = []
+    for i, r in enumerate(lengths):
+        a = math.radians(i * 30 + (4 if i % 2 else -3))
+        ux, uy, px, py = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
+        r0, w0, w1 = 1.2, 0.95, 0.55            # start radius, half-width at base and tip
+        pts = [(12 + ux * r0 + px * w0, 12 + uy * r0 + py * w0),
+               (12 + ux * r + px * w1, 12 + uy * r + py * w1),
+               (12 + ux * r - px * w1, 12 + uy * r - py * w1),
+               (12 + ux * r0 - px * w0, 12 + uy * r0 - py * w0)]
+        parts.append("M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in pts) + "Z")
+    return ('<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Claude API</title>'
+            f'<path fill="#D97757" stroke="#D97757" stroke-width="0.5" stroke-linejoin="round" d="{"".join(parts)}"/>'
+            '<circle cx="12" cy="12" r="2.1" fill="#D97757"/></svg>\n')
 
 
 def main(out):
-    files = {"window1-books.svg": cards(), "window1-stack-pytest.svg": pytest_badge()}
+    files = {"window1-books.svg": cards(), "window1-stack-claude.svg": claude_mark()}
     for name, body in files.items():
         with open(os.path.join(out, name), "w") as f:
             f.write(body)
