@@ -356,10 +356,10 @@
 @media screen and (min-width: 1200px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 600px + 739px); top: 220px; } }
 @media screen and (min-width: 960px) and (max-width: 1199px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 480px + 672px); top: 225px; } }
 @media screen and (min-width: 640px) and (max-width: 959px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 320px + 79px); top: 305px; } }
-@media screen and (min-width: 414px) and (max-width: 639px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 207px + 289px); top: 310px; width: 129px; } }
-@media screen and (max-width: 413px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 160px + 199px); top: 475px; width: 129px; } }
+@media screen and (min-width: 414px) and (max-width: 639px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 207px + 249px); top: 310px; width: 129px; } }
+@media screen and (max-width: 413px) { #s-window1 .el[data-e="1712941924414"] { left: calc(50% - 160px + 175px); top: 528px; width: 129px; } }
 
-/* Project 1: tech-stack logos (Python, Node.js, SQLite, Playwright) in a 2x2 grid by the Claude Code mascot,
+/* Project 1: tech-stack logos (Python, pytest, SQLite, Playwright) in a 2x2 grid by the posting-cards art,
    which is drawn a little smaller (same centre and baseline). Grid spots found clear of text, video, button and logo. */
 #s-window1 .el[data-e^="p1-stack-"] { z-index: 13; pointer-events: none; }
 @media screen and (min-width: 1200px) {

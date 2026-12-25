@@ -152,6 +152,19 @@ a { color: inherit; }
 .demo-play:focus-visible { outline: 3px solid #82c3ff; outline-offset: 2px; }
 .demo.playing .demo-play { display: none; }
 
+/* Internship Radar: a small bar chart in the spot the old demo video used (same 16:9 frame) */
+.skill-chart {
+  margin: 0; aspect-ratio: 16 / 9; box-sizing: border-box;
+  border: 1px solid #000; background: #f4f0cb; padding: 4.5cqw 5cqw; display: flex; flex-direction: column; justify-content: space-between;
+  font-family: var(--mono); color: #000;
+}
+.skill-chart figcaption { font: 600 4.2cqw/1.1 var(--mono); text-transform: uppercase; letter-spacing: -0.02em; }
+.skill-chart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6cqw; }
+.skill-chart li { display: grid; grid-template-columns: 22% 1fr auto; align-items: center; gap: 2cqw; font: 500 3.4cqw/1 var(--mono); }
+.skill-chart li::after { content: ''; grid-column: 2; grid-row: 1; height: 3.4cqw; width: calc(var(--v) * 1%); background: #ffd985; border: 1px solid #000; box-shadow: 0.8cqw 0.8cqw 0 #000; }
+.skill-chart li span { grid-column: 1; }
+.skill-chart li b { grid-column: 3; font-weight: 600; min-width: 4ch; text-align: right; }
+
 /* Retro push button linking to a project's GitHub repo (same look as the video play button) */
 .gh-btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px;

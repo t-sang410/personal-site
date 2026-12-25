@@ -22,11 +22,12 @@ Drop an image here named after a slot (any of .png .jpg .gif .svg .webp), for ex
 | `story-vlt` | done (VLT pixel art; `story-vlt-hover` is the greyscale hover copy) |
 | `story-hk-flag` | done (pixel art, tools/draw_story_art.py; `story-hk-flag-hover` is the greyscale hover copy) |
 | `story-bucket` | done (photo) |
-| `window1-image-1` | done (replaced by the demo video, public/media/claude-job-search-demo.mp4) |
-| `window1-image-2` | done (Claude logo, simple vector SVG) |
-| `window1-stack-python`, `-nodejs`, `-sqlite` | done (Simple Icons, CC0, tinted in brand colours) |
+| `window1-image-1` | removed (the spot holds the skills bar chart, HTML in index.astro) |
+| `window1-image-2` | done (pixel radar, tools/draw_radar.py) |
+| `window1-stack-python`, `-sqlite` | done (Simple Icons, CC0, tinted in brand colours) |
+| `window1-stack-pytest` | done (text badge, tools/draw_radar.py) |
 | `window1-stack-playwright` | done (official Playwright logo, © Microsoft, CC BY 4.0, from github.com/microsoft/playwright.dev; credit kept in the file) |
-| `window1-books` | done (Claude Code mascot, vector SVG) |
+| `window1-books` | done (pixel posting cards, tools/draw_radar.py) |
 | `window1-one-book` | removed (replaced by the "View on GitHub" button) |
 | `window1-hog` | removed |
 | `lucky-camera` | done (pixel-art camera facing left, tools/draw_lucky_camera.py; replaced the top-right 2x2 cluster lucky-image-5..8 and its two marks) |

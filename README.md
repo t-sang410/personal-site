@@ -12,7 +12,7 @@ A single scrolling page built like an old desktop: pixel icons you can drag arou
 |---|---|
 | Hero | Name, role and school, a typing terminal, and draggable hobby icons |
 | About Me | From Hong Kong to Vancouver, with pixel-art cards |
-| Projects | [Claude Job Search](https://github.com/t-sang410/claude-job-search), PictureThis and WrappedTs, each with a demo video |
+| Projects | [Internship Radar](https://github.com/t-sang410/internship-radar) with a skills chart, PictureThis and WrappedTs with demo videos |
 | Tech Stack | Every technology as a key; hover or tap one to see where I've used it |
 | Gallery | Photos from places I've been; hovering one lights up the place on the sticky note |
 | Contact | Email with a copy button, LinkedIn, GitHub and my resume |
