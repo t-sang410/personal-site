@@ -1074,3 +1074,6 @@
 }
 @media (min-width:414px) and (max-width:639px) { html { scroll-padding-top: calc(100vw * 59 / 414); } }
 @media (max-width:413px) { html { scroll-padding-top: calc(100vw * 59 / 320); } }
+
+/* The radar scope sweeps on its own; no tilt (the old badge was turned 20deg) */
+#s-window1 .el[data-e="1712941924414"] .at { transform: none; }

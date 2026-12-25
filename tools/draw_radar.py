@@ -2,11 +2,10 @@
 
 Usage: python3 tools/draw_radar.py src/assets/slots
 Writes:
-  window1-image-2.svg   a radar screen with a sweep and blips (the window's spinning badge)
-  window1-books.svg     a stack of posting cards: two kept (tick), one filtered out (cross)
+  window1-books.svg         a stack of posting cards: two kept (tick), one filtered out (cross)
   window1-stack-pytest.svg  a "pytest" badge for the stack icons
+The animated radar itself is src/components/RadarScope.astro.
 """
-import math
 import os
 import sys
 
@@ -17,38 +16,6 @@ def svg(w, h, cells, label):
     rects = "".join(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{c}"/>' for (x, y), c in sorted(cells.items()))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" shape-rendering="crispEdges" '
             f'role="img" aria-label="{label}">{rects}</svg>\n')
-
-
-def radar():
-    n, c, r = 33, 16, 15
-    cells = {}
-    for y in range(n):
-        for x in range(n):
-            d = math.hypot(x - c, y - c)
-            if d > r + 0.5:
-                continue
-            col = BLUE
-            ang = math.degrees(math.atan2(c - y, x - c)) % 360
-            if 20 <= ang <= 70 and d <= r - 1:      # the sweep wedge
-                col = YEL
-            if abs(d - 5) < 0.5 or abs(d - 10) < 0.5:  # range rings
-                col = DARK
-            if (x == c or y == c) and d <= r - 1:    # crosshair
-                col = DARK
-            if d > r - 0.5:                          # outer rim
-                col = K
-            cells[(x, y)] = col
-    # sweep edge line
-    for t in range(1, r):
-        a = math.radians(70)
-        cells[(round(c + t * math.cos(a)), round(c - t * math.sin(a)))] = K
-    for bx, by in ((22, 9), (9, 20), (20, 23), (12, 8)):  # blips
-        for dx in (0, 1):
-            for dy in (0, 1):
-                cells[(bx + dx, by + dy)] = WHITE
-        cells[(bx + 2, by)] = K
-    # Drawn in the right-hand part of a wider box: the slot overlaps the text column to its left.
-    return svg(n, n, cells, "Radar screen").replace('viewBox="0 0 33 33"', 'viewBox="-14 -4 48 48"')
 
 
 def cards():
@@ -88,7 +55,7 @@ def pytest_badge():
 
 
 def main(out):
-    files = {"window1-image-2.svg": radar(), "window1-books.svg": cards(), "window1-stack-pytest.svg": pytest_badge()}
+    files = {"window1-books.svg": cards(), "window1-stack-pytest.svg": pytest_badge()}
     for name, body in files.items():
         with open(os.path.join(out, name), "w") as f:
             f.write(body)

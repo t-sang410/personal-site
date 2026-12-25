@@ -5,6 +5,7 @@ import Slot from '../components/Slot.astro';
 import Terminal from '../components/Terminal.astro';
 import StackTable from '../components/StackTable.astro';
 import ContactCard from '../components/ContactCard.astro';
+import RadarScope from '../components/RadarScope.astro';
 ---
 <Base>
 <div id="s-menubar" class="ab-wrap sec-menubar" data-upscale="window"><div class="ab">
@@ -89,9 +90,9 @@ import ContactCard from '../components/ContactCard.astro';
 <div class="el el-image" data-e="1712941265841"><div class="at"><div class="demo"><figure class="skill-chart" aria-label="Skills mentioned in 225 internship postings from company job boards"><figcaption>Skills in 225 internship postings</figcaption><ul><li style="--v:80"><span>Python</span><b>80%</b></li><li style="--v:48"><span>C++</span><b>48%</b></li><li style="--v:38"><span>ML</span><b>38%</b></li><li style="--v:33"><span>Java</span><b>33%</b></li><li style="--v:19"><span>JS / TS</span><b>19%</b></li><li style="--v:17"><span>SQL</span><b>17%</b></li></ul></figure></div></div></div>
 <div class="el el-text" data-e="1712941323844"><div class="at">It scrapes Greenhouse, Lever and Ashby boards for 129 companies plus four GitHub lists into SQLite, <span style="background-color: rgb(255, 217, 133);">about 6,000 postings</span> so far, and filters by&nbsp;eligibility.</div></div>
 <div class="el el-text" data-e="1712941401539"><div class="at">The same role posted in three places becomes <span style="background-color: rgb(255, 217, 133);">one record</span>, and every dropped posting keeps the reason&nbsp;why.</div></div>
-<div class="el el-text" data-e="p1-never"><div class="at">Next: pick a role, paste your resume, and see your biggest skill gaps and what to build&nbsp;next.</div></div>
+<div class="el el-text" data-e="p1-never"><div class="at">Next: pick a role, paste your resume, see your biggest skill&nbsp;gaps.</div></div>
 <div class="el el-text" data-e="p1-review"><div class="at">It’s open source, with 163 tests so&nbsp;far.</div></div>
-<div class="el el-image" data-e="1712941924414" data-animate-mobile="y" data-animate-sbs-event="intoview" data-animate-sbs-trg="1" data-animate-sbs-trgofst="0" data-animate-sbs-loop="loop" data-animate-sbs-opts="[{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:0,&#x27;ti&#x27;:0,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0},{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:3,&#x27;ti&#x27;:100,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0},{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:0,&#x27;ti&#x27;:100,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0},{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:-3,&#x27;ti&#x27;:100,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0},{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:0,&#x27;ti&#x27;:100,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0},{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:3,&#x27;ti&#x27;:100,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0},{&#x27;mx&#x27;:0,&#x27;my&#x27;:0,&#x27;sx&#x27;:1,&#x27;sy&#x27;:1,&#x27;op&#x27;:1,&#x27;ro&#x27;:0,&#x27;ti&#x27;:500,&#x27;ea&#x27;:&#x27;0&#x27;,&#x27;dt&#x27;:0}]"><div class="at"><Slot name="window1-image-2" ratio={1} /></div></div>
+<div class="el el-image" data-e="1712941924414"><div class="at"><RadarScope /></div></div>
 <div class="el el-image" data-e="1712942571220"><div class="at"><Slot name="window1-books" ratio={0.7452} /></div></div>
 <div class="el el-image" data-e="p1-stack-1"><div class="at"><Slot name="window1-stack-python" ratio={1} alt="Python" /></div></div>
 <div class="el el-image" data-e="p1-stack-2"><div class="at"><Slot name="window1-stack-pytest" ratio={1} alt="pytest" /></div></div>

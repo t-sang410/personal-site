@@ -1,0 +1,34 @@
+---
+// Internship Radar's radar scope: a light-blue screen with range rings, a beam that sweeps
+// clockwise in a loop, and blips (postings) that flash as the beam passes and then fade.
+// Inline (not an <img>) so the site CSS can pause it for reduced motion. Blip delays are
+// angle / 360 x the sweep time, so each one lights up exactly when the beam reaches it.
+---
+<svg class="radar-scope" viewBox="-42 -12 142 142" role="img" aria-label="Radar scope sweeping for postings">
+  <defs><clipPath id="rs-screen"><circle cx="50" cy="50" r="44"/></clipPath></defs>
+  <circle cx="50" cy="50" r="48" fill="#000"/>
+  <circle cx="50" cy="50" r="44" fill="#9fd2ff"/>
+  <g fill="none" stroke="#3a7fc0" stroke-width="1.4">
+    <circle cx="50" cy="50" r="29.33"/><circle cx="50" cy="50" r="14.67"/>
+    <line x1="6" y1="50" x2="94" y2="50"/><line x1="50" y1="6" x2="50" y2="94"/>
+  </g>
+  <g stroke="#1f4f7a" stroke-width="1.6"><line x1="89.00" y1="50.00" x2="94.00" y2="50.00"/><line x1="89.60" y1="60.61" x2="92.50" y2="61.39"/><line x1="85.51" y1="70.50" x2="88.11" y2="72.00"/><line x1="77.58" y1="77.58" x2="81.11" y2="81.11"/><line x1="70.50" y1="85.51" x2="72.00" y2="88.11"/><line x1="60.61" y1="89.60" x2="61.39" y2="92.50"/><line x1="50.00" y1="89.00" x2="50.00" y2="94.00"/><line x1="39.39" y1="89.60" x2="38.61" y2="92.50"/><line x1="29.50" y1="85.51" x2="28.00" y2="88.11"/><line x1="22.42" y1="77.58" x2="18.89" y2="81.11"/><line x1="14.49" y1="70.50" x2="11.89" y2="72.00"/><line x1="10.40" y1="60.61" x2="7.50" y2="61.39"/><line x1="11.00" y1="50.00" x2="6.00" y2="50.00"/><line x1="10.40" y1="39.39" x2="7.50" y2="38.61"/><line x1="14.49" y1="29.50" x2="11.89" y2="28.00"/><line x1="22.42" y1="22.42" x2="18.89" y2="18.89"/><line x1="29.50" y1="14.49" x2="28.00" y2="11.89"/><line x1="39.39" y1="10.40" x2="38.61" y2="7.50"/><line x1="50.00" y1="11.00" x2="50.00" y2="6.00"/><line x1="60.61" y1="10.40" x2="61.39" y2="7.50"/><line x1="70.50" y1="14.49" x2="72.00" y2="11.89"/><line x1="77.58" y1="22.42" x2="81.11" y2="18.89"/><line x1="85.51" y1="29.50" x2="88.11" y2="28.00"/><line x1="89.60" y1="39.39" x2="92.50" y2="38.61"/></g>
+  <g clip-path="url(#rs-screen)">
+    <g class="rs-sweep"><path d="M50 50L94.00 50.00A44 44 0 0 0 93.83 46.17Z" fill="#fff" opacity="0.715"/><path d="M50 50L93.83 46.17A44 44 0 0 0 93.33 42.36Z" fill="#fff" opacity="0.623"/><path d="M50 50L93.33 42.36A44 44 0 0 0 92.50 38.61Z" fill="#fff" opacity="0.534"/><path d="M50 50L92.50 38.61A44 44 0 0 0 91.35 34.95Z" fill="#fff" opacity="0.451"/><path d="M50 50L91.35 34.95A44 44 0 0 0 89.88 31.40Z" fill="#fff" opacity="0.373"/><path d="M50 50L89.88 31.40A44 44 0 0 0 88.11 28.00Z" fill="#fff" opacity="0.302"/><path d="M50 50L88.11 28.00A44 44 0 0 0 86.04 24.76Z" fill="#fff" opacity="0.235"/><path d="M50 50L86.04 24.76A44 44 0 0 0 83.71 21.72Z" fill="#fff" opacity="0.177"/><path d="M50 50L83.71 21.72A44 44 0 0 0 81.11 18.89Z" fill="#fff" opacity="0.124"/><path d="M50 50L81.11 18.89A44 44 0 0 0 78.28 16.29Z" fill="#fff" opacity="0.078"/><path d="M50 50L78.28 16.29A44 44 0 0 0 75.24 13.96Z" fill="#fff" opacity="0.04"/><path d="M50 50L75.24 13.96A44 44 0 0 0 72.00 11.89Z" fill="#fff" opacity="0.013"/><line x1="50" y1="50" x2="94" y2="50" stroke="#fff" stroke-width="2.2" stroke-linecap="square"/></g>
+  </g>
+  <g><rect class="rs-blip" x="72.37" y="65.01" width="4.4" height="4.4" style="animation-delay:-3.611s"/><rect class="rs-blip" x="39.59" y="70.35" width="4.4" height="4.4" style="animation-delay:-2.778s"/><rect class="rs-blip" x="13.97" y="35.49" width="4.4" height="4.4" style="animation-delay:-1.778s"/><rect class="rs-blip" x="53.27" y="32.76" width="4.4" height="4.4" style="animation-delay:-0.778s"/><rect class="rs-blip" x="80.71" y="28.80" width="4.4" height="4.4" style="animation-delay:-0.333s"/></g>
+  <circle cx="50" cy="50" r="2.6" fill="#1f4f7a"/>
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#000" stroke-width="2.5"/>
+</svg>
+
+<style>
+  .radar-scope { display: block; width: 100%; height: auto; overflow: visible; }
+  .rs-sweep { transform-box: view-box; transform-origin: 50px 50px; animation: rs-spin 4.0s linear infinite; }
+  .rs-blip { fill: #ffd985; stroke: #000; stroke-width: 1; opacity: 0.3; animation: rs-blip 4.0s linear infinite; }
+  @keyframes rs-spin { to { transform: rotate(360deg); } }
+  @keyframes rs-blip { 0% { opacity: 1; } 55% { opacity: 0.3; } 100% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rs-sweep { animation: none; transform: rotate(-40deg); }
+    .rs-blip { animation: none; opacity: 1; }
+  }
+</style>
